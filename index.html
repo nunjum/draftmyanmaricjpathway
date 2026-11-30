@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rohingya Response Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, set as an audit console (the person asked for the kovalseo.com look)
+   IDEA a public-record audit: pick a lens, run the checks, get tiered findings with stored proof
+   PICTURE the console run itself, then a tally, findings with proof, a was/now re-check, six category modules
+   COLOUR near-black navy ground #050b22 in every theme, white ink, yellow highlighter, coral act-first, sky act-soon, lavender-grey review
+   TYPE IBM Plex Sans + IBM Plex Mono for slash paths and labels
+   LAYOUT one centred console column under a slash nav; modules in a 3-up grid, 1-up on phones */
+:root{color-scheme:dark;--bg:#050b22;--ink:#ffffff;--mute:#b3bde6;--line:#1e2c60;--soft:#030716;--hl:#ffe14a;--red:#ff7a85;--blue:#bfe0ff;--grey:#b9c4ef;--green:#86f2bd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+mark{background:var(--hl);color:#111;padding:0 .12em}
+.mono,.path{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.path{font-size:14px;color:var(--mute)}
+.path b{color:var(--ink);font-weight:600}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:860px;margin:0 auto}
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);overflow-x:auto}
+header .brand{flex:none;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
+header .brand b{color:var(--ink)}
+header nav{display:flex;gap:2px;margin-left:auto}
+header nav a{flex:none;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute);text-decoration:none;padding:10px 8px;border-radius:6px}
+header nav a b{color:var(--ink);font-weight:600}
+header nav a:hover,header nav a:focus-visible{background:var(--soft);outline:none}
+.hero{text-align:left}
+.hero .sub{font-size:19px;color:var(--mute);margin-top:16px}
+.console{margin-top:26px;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg)}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;padding:14px;align-items:stretch}
+.cbar label{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--soft)}
+.cbar label span{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute);white-space:nowrap}
+.cbar input{flex:1;border:0;background:transparent;font:16px "IBM Plex Mono",monospace;color:var(--ink);min-height:48px;outline:none}
+.btn{font:600 16px "IBM Plex Sans",sans-serif;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--hl);color:#111;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.card:focus-visible,.node:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chip{font:14px "IBM Plex Mono",monospace;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.log{border-top:1px solid var(--line);background:#02040e;padding:12px 16px;font:14px/1.7 "IBM Plex Mono",monospace;min-height:132px;max-height:180px;overflow:auto}
+.log div{white-space:pre-wrap}
+.log .ok{color:var(--green)}.log .warn{color:var(--red)}.log .info{color:var(--blue)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.note{font-size:14px;color:var(--mute)}
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font:14px "IBM Plex Mono",monospace;color:var(--mute);padding:12px 0}
+.ticker div{display:inline-block;animation:tick 40s linear infinite}
+.ticker span{margin-right:48px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.tab{text-align:left;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
+.tab b{display:flex;align-items:center;gap:8px;font-size:17px}
+.tab small{display:block;color:var(--mute);font-family:"IBM Plex Mono",monospace;font-size:13px;margin-top:2px}
+.tab .n{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums}
+.tab[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.d1{background:var(--red)}.d2{background:var(--blue)}.d3{background:var(--grey)}
+.tally{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center;margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:20px}
+.tally ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tally li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:16px}
+.tally li b{font:600 24px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.stackbar{display:flex;height:42px;border-radius:8px;overflow:hidden;gap:2px}
+.stackbar i{display:block;height:100%;transition:flex-grow .5s}
+.list{display:grid;gap:12px;margin-top:20px}
+.find{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.find summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;min-height:44px}
+.find summary::-webkit-details-marker{display:none}
+.find summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.find summary .t{font-weight:600}
+.find summary .path{display:block;font-size:13px}
+.stat{font:13px "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.stat.v{color:var(--green);border-color:currentColor}.stat.c{color:var(--red);border-color:currentColor}.stat.u{color:var(--mute)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.proof div{padding:14px 16px;font-size:15px}
+.proof div+div{border-left:1px solid var(--line)}
+.proof h4{margin:0 0 6px;font:600 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.recheck{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.rc{border:1px solid var(--line);border-radius:14px;padding:16px}
+.rc .row{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.rc .row .mono{font-size:13px;color:var(--mute)}
+.rc .now b{background:var(--hl);color:#111}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.card{text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:200px;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card[aria-expanded=true]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--ink)}
+.card .k{font:13px "IBM Plex Mono",monospace;color:var(--mute)}
+.card h3{font-size:20px}
+.card .viz{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;font:13px "IBM Plex Mono",monospace}
+.card .viz span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--soft)}
+.drawer{margin-top:16px;border:1.5px solid var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.drawer[hidden]{display:none}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:14px;flex-wrap:wrap}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px "IBM Plex Mono",monospace;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.votes{display:grid;gap:14px}
+.vote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.vote .bar{grid-column:1/-1;display:flex;gap:3px}
+.vote .bar i{flex:1;height:16px;border-radius:2px;background:var(--ink)}
+.vote .bar i.n{background:transparent;border:1.5px solid var(--line)}
+.vote b{font:600 18px "IBM Plex Mono",monospace;white-space:nowrap}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px;align-items:center}
+.route .col{display:grid;gap:10px}
+.node{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px;position:relative}
+.node small{display:block;font:13px "IBM Plex Mono",monospace;color:var(--mute)}
+.node[aria-pressed=true]{border-color:var(--blue)}
+.node.risk[aria-pressed=true]{border-color:var(--red)}
+.route .c2 .node::before,.route .c3 .node::before{content:"";position:absolute;right:100%;top:50%;width:26px;border-top:2px solid var(--ink)}
+.route .c3 .node.risk::before{border-top:2px dashed var(--red)}
+.dbox{margin-top:14px;background:var(--soft);border-radius:10px;padding:14px 16px;min-height:96px}
+.rows{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:15px}
+.mrow .m{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.mrow .m i{display:block;height:100%;background:var(--ink)}
+.mrow .m i.r{background:var(--red)}
+.mrow b{white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+.calc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+label.f{font-size:14px;color:var(--mute);display:grid;gap:4px}
+select,input[type=number],input[type=range]{font:16px "IBM Plex Sans",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--ink)}
+.out{font:600 28px "IBM Plex Mono",monospace;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.sublist{columns:2;column-gap:24px;font-size:14px;padding-left:18px;margin:10px 0 0}
+.sublist li{break-inside:avoid;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.scroll{overflow-x:auto}
+.rq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:14px}
+.rq .opts{display:grid;gap:8px}
+pre{background:var(--soft);border-radius:12px;padding:16px;white-space:pre-wrap;font:13.5px/1.55 "IBM Plex Mono",monospace;max-height:480px;overflow:auto;margin:0}
+.srcs{columns:2;column-gap:32px;font-size:14px;padding-left:20px}
+.srcs li{margin-bottom:6px;break-inside:avoid}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px);font:14px "IBM Plex Mono",monospace;color:var(--mute)}
+.fp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);margin-top:18px}
+.ctrl{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px;align-content:start}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:15px;cursor:pointer}
+.sw small{grid-column:1;color:var(--mute);font-size:13px}
+.sw input{appearance:none;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;grid-row:1/3;grid-column:2;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:left .15s}
+.sw input:checked{background:var(--green)}
+.sw input:checked::after{left:23px;background:#05101e}
+.sw input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.rng{display:grid;gap:4px;font-size:15px}
+.rng span{display:flex;justify-content:space-between;gap:10px}
+.rng b{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.rng small{color:var(--mute);font-size:13px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.outs div{background:var(--bg);padding:12px 14px}
+.outs b{display:block;font:600 clamp(22px,2.4vw,28px)/1.1 "IBM Plex Mono",monospace;white-space:nowrap}
+.outs span{font-size:13px;color:var(--mute)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pc h3{font-size:18px}
+.pips{display:flex;gap:4px;align-items:center;font:13px "IBM Plex Mono",monospace;color:var(--mute)}
+.pips i{width:18px;height:8px;border-radius:2px;background:var(--line)}
+.pips i.on{background:var(--hl)}
+.pc p{font-size:15px;margin:0}
+.pc .blk{color:var(--red);font-size:14px}
+.pc .src{font-size:13px;margin-top:auto}
+@media(max-width:900px){.fp{grid-template-columns:minmax(0,1fr)}.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.paths{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.rq,.tally{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cats,.tiers{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:minmax(0,1fr)}.proof div+div{border-left:0;border-top:1px solid var(--line)}.route{grid-template-columns:minmax(0,1fr)}.route .c2 .node::before,.route .c3 .node::before{display:none}.route .c2,.route .c3{padding-left:14px;border-left:2px solid var(--ink)}.sublist,.srcs{columns:1}.find summary{grid-template-columns:auto minmax(0,1fr)}.find summary .stat{grid-column:2;justify-self:start}header nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="brand">www<b>.rohingya-console</b></span>
+<nav aria-label="Sections"><a href="#futurepathways"><span>/</span><b>futurepathways</b></a><a href="#run"><span>/</span><b>run</b></a><a href="#findings"><span>/</span><b>findings</b></a><a href="#recheck"><span>/</span><b>re-check</b></a><a href="#modules"><span>/</span><b>modules</b></a><a href="#research"><span>/</span><b>research</b></a><a href="#sources"><span>/</span><b>sources</b></a></nav>
+</div></header>
+
+<main>
+<section class="band hero" id="run"><div class="narrow">
+<p class="path">/<b>s11</b> /<b>gambia-v-myanmar</b> /<b>cox's-bazar</b></p>
+<h1><mark>An audit of the public record</mark> on the Rohingya, eleven days after the genocide ruling.</h1>
+<p class="sub">Pick a lens and run the checks. Each finding shows what the record says, what needs attention, and the proof behind it.</p>
+<div class="console">
+<form class="cbar" id="form">
+<label for="q"><span>lens:/</span><input id="q" list="lenses" value="everything" autocomplete="off" aria-label="Lens to check"></label>
+<datalist id="lenses"></datalist>
+<button class="btn" type="submit">Run the checks</button>
+</form>
+<div class="chips" id="chips" role="group" aria-label="Lenses"></div>
+<div class="prog"><i id="prog"></i></div>
+<div class="log" id="log" aria-live="polite"></div>
+</div>
+<p class="note" style="margin-top:10px">Sources: web search, Tavily search and extraction, and the Sayari corporate graph. Compiled 30 November 2026.</p>
+</div></section>
+
+<section class="band" id="futurepathways" style="background:var(--soft);border-top:1px solid var(--line)"><div class="wrap">
+<p class="path">/<b>futurepathways</b></p>
+<h2>What realistically happens to 1.2 million people?</h2>
+<p>Change the conditions and see where the camp population could be by 2036. Presets load realistic combinations; the six cards below rate each pathway against current evidence.</p>
+<div class="fp">
+<div class="ctrl">
+<div><span class="path">/<b>presets</b></span><div class="presets" id="presets" style="margin-top:6px"></div></div>
+<label class="sw"><span>Myanmar complies with the ICJ</span><small>Junta lets people return and restores property</small><input type="checkbox" id="c_icj"></label>
+<label class="sw"><span>Arakan Army guarantees safety</span><small>It holds 14 of Rakhine's 17 townships</small><input type="checkbox" id="c_aa"></label>
+<label class="sw"><span>Citizenship restored</span><small>1982 law replaced; no longer stateless on return</small><input type="checkbox" id="c_cit"></label>
+<label class="sw"><span>Bangladesh allows work and school</span><small>Self-reliance in the host country</small><input type="checkbox" id="c_work"></label>
+<label class="rng" for="c_fund"><span>Aid funding, share of 2026 appeal <b id="o_fund"></b></span><input type="range" id="c_fund" min="20" max="120" step="5"></label>
+<label class="rng" for="c_res"><span>Resettlement places a year <b id="o_res"></b></span><input type="range" id="c_res" min="0" max="30000" step="1000"><small>233,300 Rohingya need resettlement in 2026; the global goal is 120,000 places for all nationalities</small></label>
+</div>
+<div>
+<div class="outs" id="outs"></div>
+<div class="fig" id="fpfig" style="min-height:360px" role="img" aria-label="Stacked area of where the Rohingya population is each year to 2036"></div>
+<div class="legend" id="fpleg"></div>
+<p class="note" style="margin-top:8px">An illustrative model, not a forecast. It starts from 1,202,034 registered refugees, adds about 32,500 births a year, and calibrates sea departures so the status quo matches 2025 (about 6,500 attempts, one in seven lost). All assumptions are listed in the README.</p>
+</div>
+</div>
+<div class="paths" id="paths"></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="findings"><div class="wrap">
+<h2>What the checks gave back</h2>
+<div class="tiers" id="tiers"></div>
+<div class="tally">
+<ul id="tallyList"></ul>
+<div><div class="stackbar" id="stack" role="img" aria-label="Share of findings by status"></div><p class="note" style="margin:8px 0 0">Verified means two or more sources agree. Contested means a party or source disputes it. Couldn't confirm means the tools found no evidence either way.</p></div>
+</div>
+<div class="list" id="list"></div>
+</div></section>
+
+<section class="band" id="recheck" style="background:var(--soft)"><div class="wrap">
+<h2>What the re-check read</h2>
+<p>The same facts, checked again at a later date.</p>
+<div class="recheck" id="rc"></div>
+</div></section>
+
+<section class="band" id="modules"><div class="wrap">
+<h2>What the console checks</h2>
+<p>Six modules. Open one to work with its data.</p>
+<div class="cats" id="cats"></div>
+<div class="drawer" id="drawer" hidden></div>
+</div></section>
+
+<section class="band" id="research" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>From audit to research question</h2>
+<p>Pick a question. The brief updates for a deep-research run of 10+ minutes.</p>
+<div class="rq">
+<div class="opts" id="rqs"></div>
+<div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><span class="path">/<b>brief.txt</b></span><button class="btn ghost" id="copy" type="button">Copy brief</button></div><pre id="brief"></pre></div>
+</div>
+<h3 style="margin-top:34px">Suggested updates to the Ethical Tech Lab prompt</h3>
+<div class="scroll"><table><thead><tr><th>Add</th><th>Why this topic exposed the gap</th></tr></thead><tbody id="tool"></tbody></table></div>
+<h3 style="margin-top:34px">Tool comparison for this run</h3>
+<div class="scroll"><table><thead><tr><th>Tool</th><th>What it added here</th><th>Limit it showed</th></tr></thead><tbody id="tools"></tbody></table></div>
+</div></section>
+
+<section class="band" id="sources" style="background:var(--soft)"><div class="wrap">
+<h2>Sources</h2>
+<ol class="srcs" id="srcs"></ol>
+</div></section>
+</main>
+<footer><div class="wrap"><span>/<b style="color:var(--ink)">s11</b> Ethical Tech CoLab</span><span>Public sources only</span><span>Compiled 30 Nov 2026</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* sources */
+const S=[
+["ICJ, Summary of the Judgment of 19 Nov 2026","https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-sum-01-00-en.pdf"],
+["Just Security, A landmark judgment that unsettles the law of genocide","https://www.justsecurity.org/165595/gambia-myanmar-unsettling-law-of-genocide/"],
+["Oxford Law Blogs, A long road to justice for the Rohingya (Tavily)","https://blogs.law.ox.ac.uk/border-criminologies-blog/blog-post/2026/11/myanmars-genocide-confirmed-icj-its-long-road-justice"],
+["France 24, Myanmar nationalists protest the ruling (Tavily)","https://www.france24.com/en/live-news/20261129-myanmar-nationalists-protest-un-court-s-genocide-ruling"],
+["Soufan Center, Genocide ruling tests accountability (Tavily)","https://thesoufancenter.org/intelbrief-2026-november-24"],
+["Foreign Policy, ICJ rules Myanmar committed genocide (Tavily)","https://foreignpolicy.com/2026/11/25/icj-myanmar-genocide-rohingya-trump"],
+["Human Rights Watch, UN shared Rohingya data without informed consent (2021)","https://www.hrw.org/news/2021/06/15/un-shared-rohingya-data-without-informed-consent"],
+["UNHCR Bangladesh, FAQ on data processing modalities","https://help.unhcr.org/bangladesh/support-in-bangladesh/frequently-asked-questions-on-improved-data-processing-modalities-between-the-government-of-bangladesh-and-unhcr/"],
+["Al Jazeera, Myanmar confirms 180,000 eligible to return (2025)","https://www.aljazeera.com/news/2025/4/4/myanmar-confirms-180000-rohingya-eligible-to-return-bangladesh-says"],
+["The Diplomat, UNHCR defends biometric enrollment push (2025)","https://sv7.thediplomat.com/2025/06/unhcr-defends-biometric-enrollment-push-for-rohingya-refugees"],
+["WFP / UN Bangladesh, Needs-based food assistance (Apr 2026)","https://bangladesh.un.org/en/313030-wfp-introduces-needs-based-food-assistance-approach-rohingya-refugees-bangladesh"],
+["MSF South Asia, Rohingya voices on rations","https://msfsouthasia.org/?p=23905"],
+["IFRC, DREF Cox's Bazar Monsoon Response 2026","https://go-api.ifrc.org/api/DownloadFile/95362/MDRBD040do"],
+["HRW, Landslides deadly for Rohingya refugees (Jul 2026)","https://www.hrw.org/news/2026/07/14/bangladesh-landslides-deadly-for-rohingya-refugees"],
+["Arab News, Landslides kill 18 as record rains hit","https://www.arabnews.com/node/2650110/world"],
+["UNB / HRW, Education funding $36M of $53M (Nov 2026)","https://unb.com.bd/category/Bangladesh/absence-of-formal-education-in-rohingya-camps-may-give-rise-to-lost-generation-of-refugees/200536"],
+["UNICEF, Geneva briefing on children in Cox's Bazar","https://www.unicef.org/press-releases/geneva-palais-briefing-situation-children-coxs-bazar-bangladesh%E2%80%AF"],
+["HRW, Education crisis for Rohingya refugee children (Nov 2026)","https://www.hrw.org/news/2026/11/16/bangladesh-education-crisis-for-rohingya-refugee-children"],
+["ODI HPN, How funding cuts reshape Cox's Bazar","https://odihpn.org/en/publication/from-coverage-to-prioritisation-how-funding-cuts-are-reshaping-operational-decisions-in-coxs-bazar/"],
+["UNHCR, 2026 JRP update","https://data.unhcr.org/en/documents/download/123106"],
+["UEA working paper, wage evidence in host communities","https://ueaeprints.uea.ac.uk/id/eprint/93348/1/270422_Revision_version_Main_Document_Clean_version.pdf"],
+["Rohingya protection sector update (via News Minimalist)","https://www.newsminimalist.com/articles/rohingya-refugees-in-bangladesh-face-rising-violence-and-funding-cuts-4094f4e9"],
+["Sayari Graph, Myanmar Economic Corporation Limited","https://graph.sayari.com/resource/entity/HnScpf2HFS3-Qf_x-0qwLQ"],
+["Sayari Graph, Myanma Economic Holdings Public Company Limited","https://graph.sayari.com/resource/entity/PNCfdPZenKKPQYzg0983yg"],
+["BDRCS, PMO Operational Update May 2026","https://bdrcs.org/pmo-operational-update-may26/"],
+["WFP, 2023 ration cuts and 2024 increase","https://www.globalsecurity.org/wmd/library/news/myanmar/2023/myanmar-231213-wfp01.htm"],
+["Al Jazeera, Threatened cuts and Guterres visit (2025)","https://www.aljazeera.com/amp/news/2025/3/14/un-chief-visits-rohingya-refugees-amid-aid-funding-shortfall"],
+["Daily Star, Tiered rations from April 2026","https://tds-images.thedailystar.net/rohingya-influx/news/rohingya-food-aid-be-slashed-next-month-4132381"],
+["Asia Times, Rohingya justice now runs through the Arakan Army (Tavily)","https://asiatimes.com/2026/11/rohingya-genocide-justice-now-runs-through-the-arakan-army"],
+["International Crisis Group, World Court finds Myanmar committed genocide (Tavily)","https://www.crisisgroup.org/qna/asia-pacific/myanmar/world-court-finds-myanmar-committed-genocide-against-rohingya"],
+["The New Humanitarian, Who will deliver justice to the Rohingya? (Tavily)","https://www.thenewhumanitarian.org/analysis/2026/11/26/after-genocide-recognition-who-will-deliver-justice-rohingya"],
+["Asia News Network, Can a new plan break the repatriation deadlock?","https://asianews.network/?p=304250"],
+["UNHCR, Projected Global Resettlement Needs 2026 (Tavily)","https://reliefweb.int/report/world/unhcr-projected-global-resettlement-needs-2026"],
+["UNHCR, 2026 PGRN summary (Tavily)","https://www.unhcr.org/publications/2026-projected-global-resettlement-needs-pgrn"],
+["UN News, Record number of Rohingya died at sea in 2025","https://news.un.org/en/story/2026/04/1167320"],
+["Dawn / Reuters, One in seven sea crossers missing or dead","https://www.dawn.com/news/1992797"],
+["IOM–UNHCR, Over 500 feared dead off Myanmar (Jul 2026)","https://www.unhcr.org/my/node/26615"],
+["bdnews24, 1,202,034 registered; 52% children (Nov 2026)","https://bdnews24.com/bangladesh/7a34c01658eb"],
+["UNHCR data portal, Bangladesh operational overview","https://data.unhcr.org/es/country/bgd"],
+["Arab News, Bangladesh halts Bhasan Char relocation","https://www.arabnews.pk/node/2627747/world"],
+["Asia News Network, 30,000–35,000 births a year","https://asianews.network/myanmars-partial-rohingya-repatriation-plan-another-attempt-to-mislead-bangladesh/"]
+];
+const cite=i=>`<a href="${esc(S[i][1])}">${esc(S[i][0])}</a>`;
+
+/* findings */
+const L={icj:"the judgment",bio:"biometric data",food:"food",climate:"climate",edu:"education",econ:"economy",money:"military money"};
+const F=[
+{l:"icj",tier:1,st:"v",t:"Myanmar is the first state the ICJ has found responsible for genocide",p:"/icj/judgment/19-nov-2026",says:"By 9 votes to 6, the court found Myanmar committed genocide in northern Rakhine in 2016–17, and by 13 to 2 ordered it to investigate and prosecute suspects.",att:"The ICJ cannot enforce its rulings. Enforcement falls to the Security Council, where China and Russia can veto.",src:[0,1,2]},
+{l:"icj",tier:1,st:"v",t:"Myanmar's government has rejected the ruling",p:"/icj/compliance",says:"President Min Aung Hlaing said his government will not comply with 'inappropriate' aspects; Naypyidaw called the 2017 operations counter-terrorism.",att:"Return, prosecution and compensation all depend on a government that rejects the finding. Nationalist protests followed on 29 November.",src:[3,4,5]},
+{l:"icj",tier:2,st:"v",t:"Reparations are owed, but the amount comes later",p:"/icj/reparations",says:"Myanmar must enable safe, voluntary, dignified return, restore or replace property, compensate losses and fund rehabilitation.",att:"A later phase sets amount and form. Any claims process will need a way to identify victims.",src:[2,0]},
+{l:"icj",tier:3,st:"c",t:"Six judges say the bar for proving intent was lowered",p:"/icj/dissent",says:"The majority inferred intent without first proving a pattern or plan, and held that a failure to prevent can be breached without a genocide finding.",att:"Contested in law, and it matters for other cases. Read the dissents before citing the standard.",src:[1]},
+{l:"bio",tier:1,st:"c",t:"830,000 refugee records went to Myanmar with biometrics",p:"/data/repatriation-lists/2018-2021",says:"Bangladesh submitted at least 830,000 names with biometric and other data to Myanmar for repatriation checks.",att:"HRW found most refugees did not know; the consent receipt was in English. UNHCR disputes that it broke its rules.",src:[6]},
+{l:"bio",tier:1,st:"v",t:"Refusing data processing can mean losing aid",p:"/data/registration/consent",says:"Bangladesh agencies including the Election Commission, passports office and telecom regulator can reach refugee data through a new state database.",att:"UNHCR says refusing processing may lead to deregistration. Consent given to keep food is not freely given.",src:[7]},
+{l:"bio",tier:2,st:"v",t:"Myanmar has cleared 180,000 names, out of 800,000 sent",p:"/data/verification",says:"Myanmar confirmed 180,000 as eligible to return in April 2025, with 70,000 pending and 550,000 unverified.",att:"The list is now held by a state the court found responsible for genocide.",src:[8]},
+{l:"bio",tier:2,st:"v",t:"Families who refused a biometric update were cut off",p:"/data/registration/refusals",says:"In 2025, 300 to 400 families in the registered camps lost food aid and services after refusing to take part.",att:"Shows the practical cost of saying no.",src:[9]},
+{l:"food",tier:1,st:"v",t:"Two-thirds of refugees now get less than $12 a month",p:"/food/tiers/april-2026",says:"WFP moved to tiers of $12, $10 and $7 per person per month, set by assessed food insecurity.",att:"About a third stay at $12. The tier is attached to each family's registration record.",src:[10,27]},
+{l:"food",tier:3,st:"c",t:"WFP says every tier meets the minimum food need",p:"/food/adequacy",says:"WFP says its food-gap analysis shows all tiers still meet minimum needs.",att:"Refugees told MSF a $10 ration lasts about 15 days. Independent nutrition data would settle this.",src:[10,11]},
+{l:"climate",tier:1,st:"v",t:"Record monsoon rain hit the camps in July 2026",p:"/climate/monsoon-2026",says:"810 mm fell from 5 July, a record; 286 weather incidents in six days affected 26,119 refugees.",att:"At least 18 Rohingya were killed in landslides, most of them children.",src:[12,13,14]},
+{l:"climate",tier:2,st:"v",t:"Shelter and risk funding is 40% covered",p:"/climate/preparedness",says:"UNHCR's funding for shelter and site risk management was 40% covered in July.",att:"New arrivals are left on unstable slopes without formal shelter.",src:[14]},
+{l:"edu",tier:1,st:"v",t:"350,000 children are out of school in the camps",p:"/education/access",says:"Donors had pledged $36M of a reduced $53M education ask by mid-October 2026.",att:"UNICEF runs 83% of learning centres, so its funding cuts close most classrooms.",src:[15,16]},
+{l:"edu",tier:3,st:"v",t:"A first refugee-led school was approved",p:"/education/community-schools",says:"Bangladesh approved a Rohingya NGO's primary school for 240 pupils in October 2026.",att:"Small, but a policy shift worth tracking against the ban on the national curriculum.",src:[17]},
+{l:"econ",tier:2,st:"v",t:"The response is shrinking faster than the population",p:"/economy/funding",says:"The 2025 plan got 46% of $934.5M. The 2026 appeal is $710.5M, 26% lower, as 150,000+ new people arrived.",att:"Cuts fall on host communities too.",src:[18,19,24]},
+{l:"econ",tier:1,st:"v",t:"Forced returns at the border have doubled",p:"/protection/refoulement",says:"Refoulement rose from 14% to 31% of protection incidents between 2025 and 2026, and sea departures more than doubled.",att:"For the first time it affected holders of refugee cards.",src:[21]},
+{l:"econ",tier:3,st:"c",t:"Did the influx cut local wages by 31%?",p:"/economy/host-wages",says:"One study links the influx to a 31% drop in local wages in Cox's Bazar.",att:"An IPA study contradicts it. Treat as open.",src:[20]},
+{l:"money",tier:2,st:"v",t:"The army's two conglomerates are sanctioned across six jurisdictions",p:"/sayari/mec+mehl",says:"Sayari lists MEC and MEHL on US OFAC, UK, EU, Australian, Canadian and Swiss sanctions lists, both state-owned.",att:"These firms fund the military the court found responsible.",src:[22,23]},
+{l:"money",tier:2,st:"v",t:"Their subsidiaries reach gems, beer, ports, mobile money and mining",p:"/sayari/subsidiaries",says:"Sayari's first-level holdings include Dagon Brewery, Mytel Wallet, Hlaing Inland Terminal, Shwe Innwa Gems and coal and gypsum mines.",att:"Most subsidiaries are not listed themselves but are flagged under the OFAC 50% rule.",src:[22,23]},
+{l:"money",tier:3,st:"u",t:"Did conglomerate revenue fund the 2017 operations?",p:"/sayari/2017-link",says:"The corporate graph shows ownership and sanctions, not budgets.",att:"Not something this toolset can confirm. Needs UN fact-finding reports and budget records.",src:[]}
+];
+const TI={1:["Act first","highest urgency","d1"],2:["Act soon","lower urgency","d2"],3:["Needs review","contested or open","d3"]};
+const ST={v:["verified","v","var(--green)"],c:["contested","c","var(--red)"],u:["couldn't confirm","u","var(--grey)"]};
+let lens="all",tier=0;
+
+/* console */
+const lensKeys=["everything",...Object.values(L)];
+$("lenses").innerHTML=lensKeys.map(k=>`<option value="${esc(k)}">`).join("");
+const chips=()=>{$("chips").innerHTML=lensKeys.map(k=>{const key=k==="everything"?"all":Object.keys(L).find(x=>L[x]===k);return `<button type="button" class="chip" data-l="${key}" aria-pressed="${key===lens}">/${esc(k.replace(/ /g,"-"))}</button>`}).join("")};
+const pickLens=v=>{v=(v||"").toLowerCase().trim();const k=Object.keys(L).find(x=>L[x]===v||x===v||L[x].includes(v));return v===""||v==="everything"||v==="all"?"all":(k||"all")};
+let timer=null;
+const run=()=>{clearInterval(timer);const set=F.filter(f=>lens==="all"||f.l===lens);const lines=[["info",`$ audit --lens=${lens==="all"?"everything":L[lens].replace(/ /g,"-")} --sources=web,tavily,sayari`],["",`reading ${set.length} checks across ${new Set(set.flatMap(f=>f.src)).size} sources`]];set.forEach(f=>lines.push([f.st==="v"?"ok":f.st==="c"?"warn":"",`${f.st==="v"?"✓":f.st==="c"?"!":"?"} ${f.p}`]));lines.push(["info",`done: ${set.filter(f=>f.tier===1).length} act first, ${set.filter(f=>f.tier===2).length} act soon, ${set.filter(f=>f.tier===3).length} need review`]);
+ const log=$("log");log.innerHTML="";let i=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const step=()=>{const [c,t]=lines[i];const d=document.createElement("div");d.className=c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;i++;$("prog").style.width=(i/lines.length*100)+"%";if(i>=lines.length){clearInterval(timer)}};
+ if(reduce){while(i<lines.length)step()}else timer=setInterval(step,120);
+ chips();renderFindings()};
+$("form").addEventListener("submit",e=>{e.preventDefault();lens=pickLens($("q").value);tier=0;run()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;lens=b.dataset.l;$("q").value=lens==="all"?"everything":L[lens];tier=0;run()});
+
+$("tick").innerHTML=Array(2).fill(["We only read what's public.","Every finding links to its proof.","Ruling final on 19 November 2026.","Data on 1.2 million people is a responsibility, not a resource."].map(t=>`<span>${esc(t)}</span>`).join("")).join("");
+
+/* findings render */
+const renderFindings=()=>{const base=F.filter(f=>lens==="all"||f.l===lens);
+ $("tiers").innerHTML=[1,2,3].map(n=>`<button type="button" class="tab" data-t="${n}" aria-pressed="${tier===n}"><b><span class="dot ${TI[n][2]}"></span>${TI[n][0]}<span class="n">${base.filter(f=>f.tier===n).length}</span></b><small>${TI[n][1]}</small></button>`).join("");
+ const set=base.filter(f=>!tier||f.tier===tier);
+ const cnt=k=>set.filter(f=>f.st===k).length;
+ $("tallyList").innerHTML=Object.keys(ST).map(k=>`<li><span class="dot" style="background:${ST[k][2]}"></span><span>${ST[k][0]}</span><b>${cnt(k)}</b></li>`).join("")+`<li><span class="dot" style="background:var(--line)"></span><span>shown of ${F.length}</span><b>${set.length}</b></li>`;
+ $("stack").innerHTML=Object.keys(ST).map(k=>`<i style="flex-grow:${cnt(k)};background:${ST[k][2]}" title="${ST[k][0]}: ${cnt(k)}"></i>`).join("");
+ $("list").innerHTML=set.length?set.map((f,i)=>`<details class="find"${i===0?" open":""}><summary><span class="dot ${TI[f.tier][2]}"></span><span><span class="t">${esc(f.t)}</span><span class="path">${esc(f.p)}</span></span><span class="stat ${ST[f.st][1]}">${ST[f.st][0]}</span></summary><div class="proof"><div><h4>What the record says</h4>${esc(f.says)}</div><div><h4>What needs attention</h4>${esc(f.att)}</div><div><h4>Stored proof</h4>${f.src.length?f.src.map(cite).join("<br>"):"No source could confirm this."}</div></div></details>`).join(""):`<p class="note">No findings in this tier for this lens.</p>`};
+$("tiers").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tier=tier===+b.dataset.t?0:+b.dataset.t;renderFindings()});
+
+/* re-check */
+const RC=[["Food voucher per person","2023","$8 after two cuts","Apr 2026","$12, $10 or $7 by tier"],["Myanmar's legal position","2020","Provisional measures ordered","Nov 2026","Genocide found 9–6, final"],["Who can read refugee data","2018–21","UNHCR, Bangladesh, then Myanmar","2026","Also Election Commission, passports, telecom regulator"],["People in the camps","2024","About 1 million","May 2026","1,197,411 with new arrivals"]];
+$("rc").innerHTML=RC.map(r=>`<div class="rc"><h3>${esc(r[0])}</h3><div class="row"><span class="mono">was</span><span>${esc(r[2])} <span class="note">(${esc(r[1])})</span></span></div><div class="row now"><span class="mono">now</span><span><b>${esc(r[4])}</b> <span class="note">(${esc(r[3])})</span></span></div></div>`).join("");
+
+/* modules */
+const M=[
+{id:"icj",k:"Module 1 of 6 · 4 checks",t:"What did the court actually decide?",v:["9–6","13–2","Art. II(c) rejected"]},
+{id:"bio",k:"Module 2 of 6 · 4 checks",t:"Where does a refugee's fingerprint go?",v:["PRIMES","830,000","180,000"]},
+{id:"food",k:"Module 3 of 6 · 2 checks",t:"What is a month of food worth?",v:["$12","$10","$7"]},
+{id:"climate",k:"Module 4 of 6 · 2 checks",t:"What happens when the hills give way?",v:["810 mm","286 incidents","40% funded"]},
+{id:"edu",k:"Module 5 of 6 · 2 checks",t:"Who gets to go to school?",v:["350,000 out","$36M of $53M"]},
+{id:"money",k:"Module 6 of 6 · 3 checks",t:"Who funds the army the court judged?",v:["MEC","MEHL","Sayari"]}
+];
+$("cats").innerHTML=M.map(m=>`<button type="button" class="card" data-m="${m.id}" aria-expanded="false" aria-controls="drawer"><span class="k">${esc(m.k)}</span><h3>${esc(m.t)}</h3><span class="path">read the checks in /<b>${m.id}</b></span><span class="viz">${m.v.map(x=>`<span>${esc(x)}</span>`).join("")}</span></button>`).join("");
+let open=null,ro=null;
+const fig=(id,fn)=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");$(id).appendChild(s);if(ro)ro.disconnect();ro=new ResizeObserver(()=>fn(s));ro.observe(s)};
+
+const D={
+icj:()=>`<div class="two"><div><h3>The vote, judge by judge</h3><div class="votes">${[["Myanmar committed genocide (Art. II a, b, d)",9,6],["Must investigate and prosecute suspects",13,2]].map(([l,a,n])=>`<div class="vote"><span>${esc(l)}</span><b>${a}–${n}</b><div class="bar">${"<i></i>".repeat(a)}${'<i class="n"></i>'.repeat(n)}</div></div>`).join("")}<div class="vote"><span>Art. II(c), conditions of life meant to destroy</span><b>rejected</b></div></div></div><div><h3>Facts the court established</h3><div class="rows">${[["Killed in 2016–17","10,000+",80],["Raped","1,834+",30],["Rohingya in northern Rakhine before 2017","815,000",100],["Fled to Bangladesh","700,000+",86]].map(r=>`<div class="mrow"><span>${r[0]}</span><b>${r[1]}</b><div class="m"><i style="width:${r[2]}%"></i></div></div>`).join("")}</div><p class="note" style="margin-top:10px">Killings were about 1.2% of the protected part of the group. Bars are scaled within each fact, not to each other.</p></div></div>`,
+bio:()=>`<p>Select a station.</p><div class="route"><div class="col c1">${nodes(1)}</div><div class="col c2">${nodes(2)}</div><div class="col c3">${nodes(3)}</div></div><div class="dbox" id="dbox" aria-live="polite"></div>`,
+food:()=>`<div class="two"><div><h3>Voucher per person per month, US$</h3><div class="fig" id="ration"></div><p class="note">2024 changes are not individually sourced; the line joins reported values. Bhasan Char tiers are $1 higher.</p></div><div><h3>Your household's month</h3><div class="calc"><label class="f" for="hh">Household size<input id="hh" type="range" min="1" max="12" value="6"></label><label class="f" for="tier">Assessed tier<select id="tier"><option value="12">Extremely food insecure, $12</option><option value="10" selected>Highly food insecure, $10</option><option value="7">Food insecure, $7</option></select></label></div><div class="out" id="calcOut" style="margin-top:14px"></div><p class="note" id="calcNote"></p><p class="note">Refugees are not allowed to work legally, so the voucher is most of a household's food.</p></div></div>`,
+climate:()=>`<div class="two"><div><h3>Monsoon, July 2026</h3><div class="rows">${[["Rain since 5 July, a record","810 mm",100,1],["Weather incidents, 4–9 July","286",60],["Refugees affected, 4–9 July","26,119",75],["Landslides in the same days","95",30,1],["Shelter and risk funding covered","40%",40,1]].map(r=>`<div class="mrow"><span>${r[0]}</span><b>${r[1]}</b><div class="m"><i class="${r[3]?"r":""}" style="width:${r[2]}%"></i></div></div>`).join("")}</div></div><div><h3>Forest under the camps</h3><p>The first settlements cleared 1,502 ha of forest. By 2019 more than 3,230 ha of reserved forest had been lost, which loosens slopes and raises landslide risk each monsoon.</p><label class="f" for="rain">Drag to compare rainfall<input id="rain" type="range" min="100" max="810" value="810"></label><p class="out" id="rainOut"></p></div></div>`,
+edu:()=>`<div class="two"><div><h3>Funding and reach</h3><div class="rows">${[["Education ask funded by mid-October 2026","$36M of $53M",68],["Children out of school (UNICEF, Oct 2025)","350,000",80,1],["Learning centres run by UNICEF","83%",83],["Children to get Myanmar-curriculum classes with state funds","200,000",45]].map(r=>`<div class="mrow"><span>${r[0]}</span><b>${r[1]}</b><div class="m"><i class="${r[3]?"r":""}" style="width:${r[2]}%"></i></div></div>`).join("")}</div></div><div><h3>The policy line</h3><p>Bangladesh bars Rohingya children who arrived after 2017 from national schools, the Bangla language and its formal curriculum, to prevent long-term integration. Teaching uses Myanmar's curriculum instead, and in October 2026 a first refugee-led school for 240 pupils was approved.</p></div></div>`,
+money:()=>`<div class="two"><div><h3>First-level holdings in Sayari</h3><div class="fig" id="net" style="min-height:460px"></div><div class="legend"><span><i style="background:var(--red)"></i>Sanctioned in its own right</span><span><i style="background:var(--ink)"></i>Owned by a sanctioned parent</span></div></div><div><h3 id="netT">Select a company</h3><div class="dbox" id="netD" style="margin-top:0">Each node opens its Sayari record. The graph shows 10 of the first 25 holdings returned for each parent.</div><ul class="sublist" id="netL"></ul></div></div>`
+};
+const ROUTE=[
+{c:1,id:"fam",t:"Refugee family",s:"fingerprints, iris, photo",b:"Joint registration records fingerprints, iris scans, photographs and biographic data, plus family composition, place of origin and relatives abroad. Biometrics cannot be changed if leaked."},
+{c:2,id:"reg",t:"Joint GoB–UNHCR registry",s:"/primes",b:"UNHCR says refusing data processing may lead to deregistration. In 2025, 300 to 400 families who refused a biometric update lost food aid and services. Biometric identification of new arrivals began in January 2025."},
+{c:2,id:"card",t:"Assistance card",s:"/food /shelter /school",b:"Cards unlock WFP vouchers and services. Since April 2026 the registry also links each household to a ration tier of $12, $10 or $7."},
+{c:3,id:"bd",t:"Bangladesh state database",s:"EC, passports, telecom",b:"The Election Commission, Department of Immigration and Passports and telecom regulator can reach refugee data through a database built by the Bangladesh Computer Council."},
+{c:3,id:"mm",risk:1,t:"Myanmar authorities",s:"830,000 names, 2018–21",b:"At least 830,000 names went to Myanmar with biometric data. HRW found most refugees did not understand this. Myanmar confirmed 180,000 as eligible to return in April 2025, and now rejects the ICJ ruling."},
+{c:3,id:"rep",risk:1,t:"Future reparations register",s:"not yet created",b:"The ICJ ordered compensation, to be set later. Victims will need to be identified, and the registry is the obvious source. Its governance now matters for justice as well as aid."}
+];
+const nodes=c=>ROUTE.filter(x=>x.c===c).map(x=>`<button type="button" class="node${x.risk?" risk":""}" data-n="${x.id}" aria-pressed="false">${esc(x.t)}<small>${esc(x.s)}</small></button>`).join("");
+const pickNode=id=>{const n=ROUTE.find(x=>x.id===id);document.querySelectorAll(".node").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===id));$("dbox").innerHTML=`<h3 style="color:${n.risk?"var(--red)":"var(--blue)"}">${esc(n.t)}</h3><p style="margin:0">${esc(n.b)}</p>`};
+
+/* ration chart */
+const pts=[["2023-01",12],["2023-03",10],["2023-06",8],["2024-01",10],["2025-03",12.5],["2026-03",12]];
+const t0=Date.UTC(2023,0,1),t1=Date.UTC(2026,11,31);
+const tm=s=>{const [y,m]=s.split("-");return Date.UTC(+y,+m-1,1)};
+const drawRation=s=>{const W=s.clientWidth,H=s.clientHeight,nar=W<480,Lm=34,R=nar?40:64,T=16,B=28;const x=t=>Lm+(t-t0)/(t1-t0)*(W-Lm-R),y=v=>T+(1-v/14)*(H-T-B);const ink="var(--ink)",red="var(--red)";let g="";
+ [0,4,8,12].forEach(v=>{g+=`<line x1="${Lm}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${Lm-6}" y="${y(v)+4}" text-anchor="end">$${v}</text>`});
+ [2023,2024,2025,2026].forEach(yr=>{g+=`<text x="${x(Date.UTC(yr,0,1))+3}" y="${H-6}">${nar?"’"+String(yr).slice(2):yr}</text>`});
+ let d="";pts.forEach((p,i)=>{const X=x(tm(p[0])),Y=y(p[1]);d+=!i?`M${X},${Y}`:i===4?` L${X},${Y}`:` H${X} V${Y}`});const xa=x(tm("2026-04"));d+=` H${xa}`;
+ g+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="3"/>`;
+ [12,10,7].forEach(v=>{g+=`<path d="M${xa},${y(12)} V${y(v)} H${W-R}" fill="none" stroke="${red}" stroke-width="${v===7?3.5:2}"/><text x="${W-R+5}" y="${y(v)+4}">$${v}</text>`});
+ pts.forEach(p=>{g+=`<circle cx="${x(tm(p[0]))}" cy="${y(p[1])}" r="4" fill="var(--bg)" stroke="${ink}" stroke-width="2"/>`});
+ g+=`<text x="${x(tm("2023-06"))+6}" y="${y(8)+20}">$8 low</text>`;s.innerHTML=g};
+
+/* sayari network */
+const NET={MEC:{id:"HnScpf2HFS3-Qf_x-0qwLQ",n:"Myanmar Economic Corporation",kids:[["Dagon Brewery","K3WxkUO5gHJl7uti1J-pcQ",1],["MEC Ship Breaking Service","3Fcewn8plPUN6SoDOzY4Eg",1],["MEC Marble Mine","urotwnW0dCYcZjvSmHkWrw",1],["Mytel Wallet International","d96UlnhP2KI3u9jUCU9dYA",0],["Myanmar Mobile Money Services","rxCVOaEyJhgGQBQDrJX1cw",0],["Coal Mine (Maw Taung)","BVsbKAskuALs0BSObmw97A",0],["Sugar mill (Kanbalu)","F4_dLwc16obery40S8DCDQ",0],["No. 2 Steel Mill (Myaungdagar)","UdzzP8rCL5FBEIDTeUW8sQ",0],["Tristar Tyre Manufacturing","aPfiB_tr2p9jH6YU8TubYQ",0],["Kan Thar Yar Specialist Hospital","2eaKUOck8-fxeVz3bVP09A",0]]},
+MEHL:{id:"PNCfdPZenKKPQYzg0983yg",n:"Myanma Economic Holdings",kids:[["Bandoola Transportation","o0t8tqPfLC-fRRuvR137QQ",1],["Myawaddy Travel Services","n4KyicUfV0frbyzZL5F71A",1],["Mon Hsu Jewellery","-lZ2V8W8uvPctfqYQL5o5A",0],["Shwe Innwa Gems","7XTBU6GeQu-9a0Ow5tJa_w",0],["Lann Pyi Marine","kI_WigMcIdej0qShLzPvRw",0],["Hlaing Inland Terminal","PeC0sCeVcX6HKmINX-gauw",0],["Kayah State Mineral Production","A9Ve6JuRbHsvLE3l-Awc2g",0],["Golden Land Tobacco","3BBKqh-Dh3ow0d_2skq_kA",0],["Myawaddy Agricultural Services","3Ob2vxCJKCl6n9ZW-xd6qA",0],["Pyinmabin Industrial Zone","Zz5BHgOxxs3a11jo46r6iQ",0]]}};
+const url=id=>"https://graph.sayari.com/resource/entity/"+id;
+const showNet=(name,id,parent,sanc)=>{$("netT").textContent=name;$("netD").innerHTML=`<p style="margin:0 0 6px">${parent?`Owned by ${esc(parent)}. `:""}${sanc?"Sanctioned in its own right.":parent?"Flagged in Sayari under the OFAC 50% rule through its parent.":"State-owned; sanctioned by the US, UK, EU, Australia, Canada and Switzerland."}</p><a href="${esc(url(id))}">Open in Sayari Graph</a>`};
+const drawNet=s=>{const W=s.clientWidth,H=s.clientHeight,nar=W<520;const red="var(--red)",ink="var(--ink)";let g="";
+ const hubs=[["MEC",W*.5,H*.25,-1],["MEHL",W*.5,H*.75,1]];
+ g+=`<line x1="${W/2}" y1="${H*.25}" x2="${W/2}" y2="${H*.75}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+ hubs.forEach(([k,cx,cy,dir])=>{const h=NET[k],n=h.kids.length,r=Math.min(W*.36,H*.24);
+  const half=Math.ceil(n/2),band=H*.4,dx=nar?W*.3:W*.13;
+  h.kids.forEach(([nm,id,sc],i)=>{const side=i<half?-1:1,j=i<half?i:i-half,cnt=i<half?half:n-half;const nx=cx+side*dx,ny=cy-band/2+band*(cnt>1?j/(cnt-1):.5);
+   g+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--line)"/><g class="nn" data-k="${k}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(nm)}" style="cursor:pointer"><circle cx="${nx}" cy="${ny}" r="${nar?7:8}" fill="${sc?red:ink}"/>${nar?"":`<text x="${nx+side*12}" y="${ny+4}" text-anchor="${side<0?"end":"start"}">${esc(nm.length>24?nm.slice(0,23)+"…":nm)}</text>`}</g>`});
+  g+=`<g class="nn" data-k="${k}" data-i="-1" tabindex="0" role="button" aria-label="${esc(h.n)}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="24" fill="${red}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:600">${k}</text></g>`});
+ s.innerHTML=g};
+const netClick=e=>{const g=e.target.closest(".nn");if(!g)return;const h=NET[g.dataset.k],i=+g.dataset.i;if(i<0)showNet(h.n,h.id,null,1);else{const [nm,id,sc]=h.kids[i];showNet(nm,id,h.n,sc)}};
+
+const openMod=id=>{const dr=$("drawer");document.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-expanded",c.dataset.m===id&&open!==id));if(open===id){dr.hidden=true;open=null;if(ro)ro.disconnect();return}open=id;const m=M.find(x=>x.id===id);
+ dr.hidden=false;dr.innerHTML=`<div class="dhead"><div><span class="path">/<b>${id}</b></span><h2 style="margin:4px 0 0">${esc(m.t)}</h2></div><button class="btn ghost" type="button" id="closeD">Close</button></div>`+D[id]();
+ $("closeD").addEventListener("click",()=>openMod(id));
+ if(id==="bio"){dr.querySelector(".route").addEventListener("click",e=>{const b=e.target.closest(".node");if(b)pickNode(b.dataset.n)});pickNode("mm")}
+ if(id==="food"){fig("ration",drawRation);const calc=()=>{const n=+$("hh").value,v=+$("tier").value;$("calcOut").textContent=`${n} people · $${n*v} a month`;$("calcNote").textContent=v<12?`The old flat ration paid this household $${n*12}. That is $${n*(12-v)} less a month, about $${(n*v/30).toFixed(2)} a day for everyone.`:"Same as the old flat ration."};$("hh").addEventListener("input",calc);$("tier").addEventListener("change",calc);calc()}
+ if(id==="climate"){const r=()=>{const v=+$("rain").value;$("rainOut").textContent=`${v} mm · ${Math.round(v/810*100)}% of July 2026`};$("rain").addEventListener("input",r);r()}
+ if(id==="money"){fig("net",drawNet);const n=$("net");n.addEventListener("click",netClick);n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();netClick(e)}});$("netL").innerHTML=Object.entries(NET).flatMap(([k,h])=>h.kids.map(([nm,id])=>`<li><a href="${esc(url(id))}">${esc(nm)}</a> <span class="note">${k}</span></li>`)).join("")}
+ dr.scrollIntoView({block:"nearest"})};
+$("cats").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openMod(c.dataset.m)});
+
+/* research */
+const RQ=[
+{id:"a",t:"Biometrics after a genocide finding",q:"After the ICJ's 2026 finding that Myanmar committed genocide, what governance model would let the Rohingya biometric registry serve aid, repatriation and reparations without exposing survivors to the state the court found responsible?",lens:"data protection, consent under dependency, duty to prevent, humanitarian data responsibility",rec:1},
+{id:"b",t:"Algorithmic ration tiers",q:"How accurate and fair is the vulnerability classification behind WFP's April 2026 tiered rations, who is misclassified, and what appeal and audit routes do refugees have?",lens:"automated targeting, exclusion error, accountability"},
+{id:"c",t:"Sanctions and the duty to prevent",q:"Using corporate-graph data on MEC and MEHL, how far do sanctions on Myanmar's military conglomerates reach their subsidiaries and trade partners, and does the ICJ's widened duty to prevent create obligations for states trading with them?",lens:"sanctions effectiveness, beneficial ownership, state responsibility"},
+{id:"d",t:"Climate finance as aid replacement",q:"Can climate-adaptation finance and early-warning systems in Cox's Bazar offset falling humanitarian funding, and whose risks rise if they cannot?",lens:"loss and damage, landslide early warning, environmental justice"},
+{id:"e",t:"Who is owed reparations",q:"How should reparations under the ICJ judgment be shared between Rohingya survivors and Bangladesh as an affected host state, and what evidence, including registry data, could support claims?",lens:"state responsibility, host-country costs, evidence and identity"}
+];
+let cur="a";
+const brief=r=>`ROLE: Academic research agent. Run a long multi-source investigation (target 10+ minutes). Cite every claim with date.
+
+RESEARCH QUESTION
+${r.q}
+
+CONTEXT (as of 30 Nov 2026)
+- ICJ, The Gambia v. Myanmar, 19 Nov 2026: genocide found 9–6; investigate and prosecute 13–2; reparations set in a later phase.
+- Myanmar's president says it will not comply with "inappropriate" aspects.
+- About 1.2 million Rohingya in Cox's Bazar and Bhasan Char; 150,000+ new arrivals since late 2024.
+- 830,000+ records with biometrics sent to Myanmar (2018–21); refusing data processing can mean deregistration.
+- WFP tiered rations since Apr 2026 ($12 / $10 / $7); 2026 appeal $710.5M, 26% below 2025.
+- MEC and MEHL sanctioned in six jurisdictions (Sayari).
+
+LENS: ${r.lens}
+
+TOOLS
+- Web and Tavily search for news, NGO and academic sources; read full pages before citing.
+- Sayari for ownership, sanctions and trade links of any company named.
+
+METHOD
+1. Read the ICJ summary and the dissents first.
+2. Primary sources: UNHCR data portal, JRP, WFP, HRW, Amnesty, peer-reviewed work.
+3. Include Rohingya-led sources and voices.
+4. Keep a contradiction log of figures that differ, with dates.
+5. Separate findings, contested claims and inference.
+6. Do-no-harm check: name nothing that could identify individual refugees.
+
+DELIVERABLES
+- 2–3 page synthesis with a gap statement.
+- 3 sub-questions and a feasible capstone method.
+- Table of 15+ sources with date, type and reliability.
+- Data points for a dashboard, each with source and date.`;
+const rqR=()=>{$("rqs").innerHTML=RQ.map(r=>`<button type="button" class="node" data-q="${r.id}" aria-pressed="${r.id===cur}"><b>${esc(r.t)}${r.rec?" · recommended":""}</b><small style="font-family:inherit;font-size:14px">${esc(r.q)}</small></button>`).join("");$("brief").textContent=brief(RQ.find(r=>r.id===cur))};
+$("rqs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){cur=b.dataset.q;rqR()}});rqR();
+$("copy").addEventListener("click",()=>{const b=$("copy");navigator.clipboard.writeText($("brief").textContent).then(()=>b.textContent="Copied",()=>b.textContent="Select the text to copy");setTimeout(()=>b.textContent="Copy brief",2000)});
+$("tool").innerHTML=[["A currency gate","The ruling is 11 days old. Make the agent date every fact and flag anything newer than its training."],["A do-no-harm screen","For a genocide-surviving population, ask what could go wrong if the research is published: identifiable data, camp locations, sources at risk."],["An affected-voices check","Most material comes from agencies and courts. Require a share of Rohingya-led sources."],["A dissent pass","Six of fifteen judges dissented. Ask for the strongest opposing reading."],["A contradiction log","Population, learning-centre and funding figures disagree across sources."],["A dashboard handoff","End with data points plus source and date, so research flows into the build."]].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("");
+$("tools").innerHTML=[["Web search","Broad coverage of the judgment, rations, climate and education","Snippets only; some pages would not load"],["Tavily","The Myanmar government's rejection and nationalist protests from the past week; full-page reads","Returned an unrelated company record for 'ICJ'; needs filtering"],["Sayari","Sanctions status and first-level holdings of MEC and MEHL, with record links","Ownership and sanctions, not budgets or intent; holdings lists are long and need sampling"]].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("srcs").innerHTML=S.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("");
+
+/* future pathways */
+const FP0={icj:false,aa:false,cit:false,work:false,fund:65,res:2000};
+const PRE={"Status quo":{...FP0},"ICJ complied in full":{icj:true,aa:true,cit:true,work:false,fund:100,res:2000},"Return without citizenship":{icj:true,aa:true,cit:false,work:false,fund:65,res:2000},"Shared responsibility":{icj:false,aa:false,cit:false,work:true,fund:100,res:20000},"Aid collapse":{icj:false,aa:false,cit:false,work:false,fund:35,res:0}};
+let fp={...FP0},fpPre="Status quo";
+const C={bd:"var(--blue)",ret:"var(--green)",rs:"var(--hl)",sea:"var(--grey)",dead:"var(--red)"};
+const NAMES={bd:"In Bangladesh",ret:"Returned to Rakhine",rs:"Resettled abroad",sea:"Left by sea, alive",dead:"Dead or missing at sea"};
+const model=p=>{let bd=1202034,ret=0,rs=0,sea=0,dead=0,retCit=0;const out=[];
+ const both=p.icj&&p.aa,one=p.icj!==p.aa;
+ for(let y=0;y<=10;y++){out.push({y:2026+y,bd,ret,rs,sea,dead});if(y===10)break;
+  const births=Math.round(bd*0.027);
+  let r=0;if(both)r=Math.min(bd*(p.cit?0.14:0.05),y<3?60000:150000);else if(one)r=y>=2?Math.min(5000,bd*0.005):0;
+  const rr=Math.min(p.res,bd*0.03);
+  let press=1+(65-p.fund)/100*1.6-(p.work?0.45:0)-(both?0.3:0);press=Math.max(0.2,press);
+  const dep=Math.round(6500*press),dd=Math.round(dep/7);
+  bd=Math.max(0,bd+births-r-rr-dep);ret+=r;if(p.cit)retCit+=r;rs+=rr;sea+=dep-dd;dead+=dd;
+ }
+ const last=out[10];last.stateless=Math.round(last.bd+(last.ret-(p.cit?last.ret:0))+last.sea);last.depYr=Math.round(6500*Math.max(0.2,1+(65-p.fund)/100*1.6-(p.work?0.45:0)-(both?0.3:0)));
+ return out};
+const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e4?Math.round(n/1e3)+"k":n.toLocaleString("en-US");
+const fpSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");$("fpfig").appendChild(fpSvg);
+let fpData=model(fp);
+const drawFP=()=>{const s=fpSvg,W=s.clientWidth,H=s.clientHeight;if(!W)return;const nar=W<520,Lm=nar?40:52,R=nar?18:28,T=14,B=28;const d=fpData;const max=Math.max(...d.map(o=>o.bd+o.ret+o.rs+o.sea+o.dead))*1.04;
+ const x=i=>Lm+i/10*(W-Lm-R),y=v=>T+(1-v/max)*(H-T-B);let g="";
+ const step=max>2e6?500000:250000;for(let v=0;v<=max;v+=step)g+=`<line x1="${Lm}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${Lm-6}" y="${y(v)+4}" text-anchor="end">${v?(v/1e6).toFixed(v%1e6?2:0).replace(/\.?0+$/,"")+"M":"0"}</text>`;
+ d.forEach((o,i)=>{if(!nar||i%2===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${nar?"’"+String(o.y).slice(2):o.y}</text>`});
+ const keys=["bd","ret","rs","sea","dead"];let base=d.map(()=>0);
+ keys.forEach(k=>{const top=d.map((o,i)=>base[i]+o[k]);const pts=top.map((v,i)=>`${x(i)},${y(v)}`).join(" ")+" "+base.map((v,i)=>`${x(i)},${y(v)}`).reverse().join(" ");
+  g+=`<polygon points="${pts}" fill="${C[k]}" fill-opacity="${k==="bd"?0.8:0.9}" stroke="var(--bg)" stroke-width="1"/>`;base=top});
+ s.innerHTML=g};
+const fpRO=new ResizeObserver(drawFP);fpRO.observe(fpSvg);
+$("fpleg").innerHTML=Object.keys(NAMES).map(k=>`<span><i style="background:${C[k]}"></i>${NAMES[k]}</span>`).join("");
+const fpSync=()=>{["icj","aa","cit","work"].forEach(k=>$("c_"+k).checked=fp[k]);$("c_fund").value=fp.fund;$("c_res").value=fp.res};
+const fpRender=()=>{$("o_fund").textContent=fp.fund+"%";$("o_res").textContent=fp.res.toLocaleString("en-US");
+ $("presets").innerHTML=Object.keys(PRE).map(k=>`<button type="button" class="chip" data-p="${esc(k)}" aria-pressed="${k===fpPre}">${esc(k)}</button>`).join("");
+ fpData=model(fp);const e=fpData[10];
+ $("outs").innerHTML=[[fmt(e.bd),"still in Bangladesh, 2036"],[fmt(e.ret),"returned to Rakhine"],[fmt(e.stateless),"still stateless"],[fmt(e.dead),"dead or missing at sea"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+ drawFP()};
+document.querySelector(".ctrl").addEventListener("input",e=>{const t=e.target;if(!t.id||!t.id.startsWith("c_"))return;const k=t.id.slice(2);fp[k]=t.type==="checkbox"?t.checked:+t.value;fpPre="";fpRender()});
+$("presets").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;fpPre=b.dataset.p;fp={...PRE[fpPre]};fpSync();fpRender()});
+fpSync();fpRender();
+
+const PATHS=[
+{t:"Return to Rakhine",lk:1,ev:"The ICJ ordered safe, voluntary and dignified return. Myanmar cleared 180,000 names in 2025.",bl:"Myanmar rejects the ruling, and the Arakan Army now holds 14 of 17 townships. About 400,000 Rohingya still in Rakhine face alleged abuses there.",s:[28,29,8]},
+{t:"Stay in Bangladesh camps",lk:5,ev:"1,202,034 registered, 52% children, with 30,000 to 35,000 births a year. About 35,000 live on Bhasan Char, where relocation is now halted.",bl:"No right to work, falling aid, and a 2026 appeal 26% below 2025.",s:[37,40,19,39]},
+{t:"Rights in Bangladesh",lk:1,ev:"A first refugee-led school was approved in October 2026.",bl:"Policy is built to prevent long-term integration: no Bangla curriculum, no legal work.",s:[17]},
+{t:"Resettlement abroad",lk:1,ev:"UNHCR counts 233,300 Rohingya in need of resettlement in 2026.",bl:"The global goal is 120,000 places for all nationalities, and in 2024 fewer than 5% of refugees in need were resettled.",s:[32,33]},
+{t:"Onward journeys by sea",lk:4,ev:"About 6,500 tried in 2025; nearly 900 went missing or died, the deadliest year on record.",bl:"More than 2,800 had already set out by mid-April 2026, and 500+ were feared dead in July.",s:[34,35,36]},
+{t:"No longer stateless",lk:1,ev:"The National Unity Government endorsed the judgment.",bl:"The 1982 law left most Rohingya without citizenship. The Arakan Army cannot grant it; only the central government can.",s:[31,5]}
+];
+$("paths").innerHTML=PATHS.map(p=>`<div class="pc"><h3>${esc(p.t)}</h3><div class="pips" aria-label="Likelihood in five years: ${p.lk} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=p.lk?"on":""}"></i>`).join("")}<span>&nbsp;${["","very low","low","medium","likely","near-certain"][p.lk]}</span></div><p>${esc(p.ev)}</p><p class="blk">${esc(p.bl)}</p><p class="src">${p.s.map(i=>`<a href="${esc(S[i][1])}">${esc(S[i][0].split(",")[0])}</a>`).join(" · ")}</p></div>`).join("")+`<p class="note" style="grid-column:1/-1;margin:0">Likelihood over the next five years is this project's judgment from the evidence shown, not a source's estimate.</p>`;
+
+chips();run();
+}
+</script>
+</body>
+</html>
