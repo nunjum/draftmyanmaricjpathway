@@ -174,6 +174,62 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px
 .pc p{font-size:15px;margin:0}
 .pc .blk{color:var(--red);font-size:14px}
 .pc .src{font-size:13px;margin-top:auto}
+.fptabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fptab{font:600 15px "IBM Plex Mono",monospace;min-height:44px;padding:0 16px;background:transparent;color:var(--mute);border:0;border-bottom:3px solid transparent;cursor:pointer}
+.fptab[aria-selected=true]{color:var(--ink);border-color:var(--hl)}
+.fptab:focus-visible{outline:3px solid var(--hl);outline-offset:-3px}
+.mcbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:18px 0 6px}
+.mcbar label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.mcgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,32px);margin-top:14px}
+.dist{display:grid;gap:4px}
+.drow{display:grid;grid-template-columns:180px minmax(0,1fr) 84px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;width:100%}
+.drow[aria-pressed=true] .dl{color:var(--hl)}
+.drow:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.dl{font-size:15px;font-weight:600}
+.dl small{display:block;font:12px "IBM Plex Mono",monospace;color:var(--mute);font-weight:400}
+.track{position:relative;height:46px}
+.track .b80{position:absolute;top:19px;height:8px;background:var(--line);border-radius:4px}
+.track .b50{position:absolute;top:15px;height:16px;border:1.5px solid var(--ink);border-radius:3px}
+.track .med{position:absolute;top:9px;width:3px;height:28px;background:var(--hl);border-radius:2px}
+.track i{position:absolute;width:4px;height:4px;border-radius:50%;opacity:.55}
+.dv{font:600 15px "IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.axis{display:grid;grid-template-columns:180px minmax(0,1fr) 84px;gap:12px;font:12px "IBM Plex Mono",monospace;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.probs{display:grid;gap:8px;margin-top:12px}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14px}
+.prob .m{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prob .m i{display:block;height:100%;background:var(--hl)}
+.prob b{font-family:"IBM Plex Mono",monospace}
+@media(max-width:900px){.mcgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.drow,.axis{grid-template-columns:112px minmax(0,1fr) 62px;gap:8px}.dl{font-size:13px}}
+.mapwrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3.2fr);gap:18px;margin-top:16px}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#040a1e;height:clamp(380px,58vw,600px)}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.mapbox canvas:active{cursor:grabbing}
+.sat{position:absolute;inset:0;background:#0b1a33}
+.sat .leaflet-control-attribution{font-size:11px;background:rgba(3,7,22,.75);color:#cdd7ff}
+.sat .leaflet-control-attribution a{color:#bfe0ff}
+.sat .leaflet-bar a{background:#030716;color:#fff;border-color:#1e2c60}
+.rtip{background:rgba(3,7,22,.85)!important;color:#fff!important;border:0!important;box-shadow:none!important;font:600 12px "IBM Plex Mono",monospace!important;padding:3px 7px!important}
+.rtip::before{display:none}
+.flowline{stroke-dasharray:2 12;animation:flowdash 1.1s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-14}}
+.pile{display:grid;grid-template-columns:repeat(10,6px);width:60px}
+.pile i{width:4.6px;height:4.6px;border-radius:50%;margin:.7px;display:block}
+.pilelbl{font:600 12px "IBM Plex Mono",monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;margin-bottom:2px}
+.mapctl{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.mapctl button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(3,7,22,.85);color:var(--ink);font:600 18px "IBM Plex Mono",monospace;cursor:pointer}
+.mapctl button:focus-visible{outline:3px solid var(--hl)}
+.maphint{position:absolute;left:12px;bottom:10px;font:12px "IBM Plex Mono",monospace;color:var(--mute);background:rgba(3,7,22,.7);padding:4px 8px;border-radius:6px}
+.mapside{display:grid;gap:12px;align-content:start}
+.mapside .yr{font:600 44px/1 "IBM Plex Mono",monospace}
+.mstat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mstat b{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.playrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.playrow input[type=range]{flex:1 1 160px}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:900px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.mapctl{top:auto;bottom:8px;right:8px;left:8px;grid-auto-flow:column;justify-content:center;gap:4px}.maphint{display:none}}
 @media(max-width:900px){.fp{grid-template-columns:minmax(0,1fr)}.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.paths{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.rq,.tally{grid-template-columns:minmax(0,1fr)}}
@@ -208,7 +264,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px
 <section class="band" id="futurepathways" style="background:var(--soft);border-top:1px solid var(--line)"><div class="wrap">
 <p class="path">/<b>futurepathways</b></p>
 <h2>What realistically happens to 1.2 million people?</h2>
-<p>Change the conditions and see where the camp population could be by 2036. Presets load realistic combinations; the six cards below rate each pathway against current evidence.</p>
+<p>Build one future by hand, or run each preset hundreds of times with uncertain inputs to see the range of outcomes. The six cards below rate each pathway against current evidence.</p>
+<div class="fptabs" role="tablist" aria-label="Future pathways views"><button class="fptab" role="tab" id="t_build" aria-selected="true" aria-controls="fpBuild">/scenario-builder</button><button class="fptab" role="tab" id="t_mc" aria-selected="false" aria-controls="fpMC">/monte-carlo</button><button class="fptab" role="tab" id="t_map" aria-selected="false" aria-controls="fpMap">/3d-map</button></div>
+<div id="fpBuild" role="tabpanel" aria-labelledby="t_build">
 <div class="fp">
 <div class="ctrl">
 <div><span class="path">/<b>presets</b></span><div class="presets" id="presets" style="margin-top:6px"></div></div>
@@ -224,6 +282,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px
 <div class="fig" id="fpfig" style="min-height:360px" role="img" aria-label="Stacked area of where the Rohingya population is each year to 2036"></div>
 <div class="legend" id="fpleg"></div>
 <p class="note" style="margin-top:8px">An illustrative model, not a forecast. It starts from 1,202,034 registered refugees, adds about 32,500 births a year, and calibrates sea departures so the status quo matches 2025 (about 6,500 attempts, one in seven lost). All assumptions are listed in the README.</p>
+</div>
+</div>
+</div>
+<div id="fpMC" role="tabpanel" aria-labelledby="t_mc" hidden>
+<div class="mcbar">
+<label for="mcMetric">Outcome in 2036<select id="mcMetric"><option value="stateless">Still stateless</option><option value="bd">Still in Bangladesh</option><option value="ret">Returned to Rakhine</option><option value="dead">Dead or missing at sea</option></select></label>
+<label for="mcRuns">Runs per preset<select id="mcRuns"><option>200</option><option selected>1000</option><option>3000</option></select></label>
+<button class="btn" type="button" id="mcGo">Run the simulation</button>
+<span class="note" id="mcInfo" aria-live="polite"></span>
+</div>
+<div class="mcgrid">
+<div>
+<h3 id="mcTitle">Range of outcomes by preset</h3>
+<div class="dist" id="mcDist"></div>
+<div class="axis" id="mcAxis"></div>
+<div class="legend" style="margin-top:10px"><span><i style="background:var(--hl);border-radius:2px;width:4px"></i>Median</span><span><i style="background:transparent;border:1.5px solid var(--ink);border-radius:3px"></i>Middle half of runs</span><span><i style="background:var(--line);border-radius:4px"></i>80% of runs</span><span><i style="width:6px;height:6px;background:var(--blue)"></i>Individual runs</span></div>
+</div>
+<div>
+<h3 id="mcFanT">Year by year</h3>
+<div class="fig" id="mcFan" style="min-height:300px" role="img" aria-label="Fan chart of the selected preset over time"></div>
+<div class="probs" id="mcProbs"></div>
+</div>
+</div>
+<details style="margin-top:18px"><summary class="path" style="cursor:pointer;min-height:44px;display:flex;align-items:center">/<b>what-varies-in-each-run</b></summary>
+<div class="scroll"><table><thead><tr><th>Input</th><th>Range sampled</th><th>Why</th></tr></thead><tbody id="mcTable"></tbody></table></div></details>
+</div>
+<div id="fpMap" role="tabpanel" aria-labelledby="t_map" hidden>
+<div class="mapwrap">
+<div class="mapbox" id="mapbox"><div id="sat" class="sat" hidden></div><canvas id="map3d" aria-label="Schematic 3D map of the Cox's Bazar and Teknaf peninsula with refugee camps and population flows"></canvas>
+<div class="mapctl" id="mapctl"><button type="button" id="mvL" aria-label="Rotate left">⟲</button><button type="button" id="mvR" aria-label="Rotate right">⟳</button><button type="button" id="mvU" aria-label="Tilt up">▲</button><button type="button" id="mvD" aria-label="Tilt down">▼</button><button type="button" id="mvI" aria-label="Zoom in">+</button><button type="button" id="mvO" aria-label="Zoom out">−</button><button type="button" id="mv0" aria-label="Camps view">⌂</button><button type="button" id="mvW" aria-label="Whole region">⤢</button></div>
+<span class="maphint" id="maphint">drag to rotate · ⤢ whole region · schematic, not to survey scale</span></div>
+<div class="mapside">
+<label class="f" for="mapPre">Scenario<select id="mapPre"></select></label>
+<div><span class="path">/<b>year</b></span><div class="yr" id="mapYr">2026</div></div>
+<div class="playrow"><button class="btn" type="button" id="mapPlay" style="min-height:44px;padding:0 16px">Play</button><input type="range" id="mapYear" min="2026" max="2036" value="2026" aria-label="Year"></div>
+<div id="mapStats"></div>
+<div><span class="path">/<b>view</b></span><div class="layers" id="mapViews" style="margin-top:6px"></div><p class="note" id="satNote" style="margin:6px 0 0" hidden></p></div>
+<div><span class="path">/<b>layers</b></span><div class="layers" id="mapLayers" style="margin-top:6px"></div></div>
+<p class="note" style="margin:0">Each roof mark stands for about 1,500 people, packed into the camp areas by approximate share (Camps 15, 26 and 1E follow UNHCR's October 2026 counts). Outlines are shelters left empty as people leave. Terrain, coastline and camp outlines are simplified. Bhasan Char lies about 100 km north-west, off this map.</p>
+</div>
 </div>
 </div>
 <div class="paths" id="paths"></div>
@@ -543,6 +641,199 @@ const fpRender=()=>{$("o_fund").textContent=fp.fund+"%";$("o_res").textContent=f
 document.querySelector(".ctrl").addEventListener("input",e=>{const t=e.target;if(!t.id||!t.id.startsWith("c_"))return;const k=t.id.slice(2);fp[k]=t.type==="checkbox"?t.checked:+t.value;fpPre="";fpRender()});
 $("presets").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;fpPre=b.dataset.p;fp={...PRE[fpPre]};fpSync();fpRender()});
 fpSync();fpRender();
+
+/* monte carlo */
+const rngOf=seed=>{let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const U=(r,a,b)=>a+(b-a)*r();
+const VARY=[["Birth rate","2.5% to 2.9% a year","Sources give 30,000–35,000 births a year"],["Sea departures at today's funding","4,500 to 8,500 a year","2025 saw about 6,500"],["Death rate at sea","1 in 10 to 1 in 5","2025 was about 1 in 7"],["Return pace with citizenship","8% to 18% of camp a year","No precedent at this scale"],["Return pace without citizenship","2% to 8% of camp a year","Many refuse return without rights"],["Chance a year's returns halt","5% to 30% each year","Fighting between the army and the Arakan Army"],["Resettlement delivered","50% to 100% of places pledged","Quotas often fall short"],["Funding delivered","80% to 110% of the preset level","Appeals are rarely met in full"]];
+$("mcTable").innerHTML=VARY.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+const sim=(p,r)=>{const g=U(r,.025,.029),sb=U(r,4500,8500),mo=U(r,.1,.2),rc=p.cit?U(r,.08,.18):U(r,.02,.08),ph=U(r,.05,.3),rsd=U(r,.5,1),fund=p.fund*U(r,.8,1.1);
+ let bd=1202034,ret=0,sea=0,dead=0;const both=p.icj&&p.aa,one=p.icj!==p.aa;const ser=[];
+ for(let y=0;y<=10;y++){const st=Math.round(bd+(p.cit?0:ret)+sea);ser.push({bd,ret,dead,stateless:st});if(y===10)break;
+  const births=bd*g;let rt=0;if(both){if(r()>ph)rt=Math.min(bd*rc,y<3?60000:Infinity)}else if(one&&y>=2&&r()>ph)rt=Math.min(5000,bd*.005);
+  const rr=Math.min(p.res*rsd,bd*.03);let press=Math.max(.2,1+(65-fund)/100*1.6-(p.work?.45:0)-(both?.3:0));const dep=sb*press,dd=dep*mo;
+  bd=Math.max(0,bd+births-rt-rr-dep);ret+=rt;sea+=dep-dd;dead+=dd}
+ return ser};
+const q=(a,f)=>{const i=(a.length-1)*f,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo)};
+let MC=null,mcSel="Status quo";
+const runMC=()=>{const n=+$("mcRuns").value,t0=performance.now();const res={};
+ Object.entries(PRE).forEach(([k,p],pi)=>{const r=rngOf(20261119+pi*7919);const runs=[];for(let i=0;i<n;i++)runs.push(sim(p,r));
+  const out={runs:{},years:{}};["stateless","bd","ret","dead"].forEach(m=>{out.runs[m]=runs.map(s=>s[10][m]);const srt=[...out.runs[m]].sort((a,b)=>a-b);out[m]={p10:q(srt,.1),p25:q(srt,.25),p50:q(srt,.5),p75:q(srt,.75),p90:q(srt,.9)};
+   out.years[m]=[...Array(11)].map((_,y)=>{const v=runs.map(s=>s[y][m]).sort((a,b)=>a-b);return{p10:q(v,.1),p25:q(v,.25),p50:q(v,.5),p75:q(v,.75),p90:q(v,.9)}})});
+  out.pStateless1M=runs.filter(s=>s[10].stateless<1e6).length/n;out.pDead10k=runs.filter(s=>s[10].dead>1e4).length/n;out.pHalfHome=runs.filter(s=>s[10].ret>=6e5).length/n;res[k]=out});
+ MC=res;$("mcInfo").textContent=`${(n*5).toLocaleString("en-US")} futures simulated in ${Math.round(performance.now()-t0)} ms`;drawMC()};
+const MN={stateless:"Still stateless in 2036",bd:"Still in Bangladesh in 2036",ret:"Returned to Rakhine by 2036",dead:"Dead or missing at sea by 2036"};
+const MCOL={stateless:"var(--blue)",bd:"var(--blue)",ret:"var(--green)",dead:"var(--red)"};
+const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)));const m=v/e;return(m<=1.5?1.5:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e};
+const drawMC=()=>{if(!MC)return;const m=$("mcMetric").value;$("mcTitle").textContent=MN[m];
+ const mx=nice(Math.max(...Object.values(MC).map(o=>o[m].p90*1.05),1));const pc=v=>Math.max(0,Math.min(100,v/mx*100));
+ $("mcDist").innerHTML=Object.keys(MC).map(k=>{const o=MC[k],st=o[m];const dots=o.runs[m].filter((_,i)=>i%Math.max(1,Math.floor(o.runs[m].length/60))===0).slice(0,60).map((v,i)=>`<i style="left:calc(${pc(v)}% - 2px);top:${4+((i*37)%9)}px;background:${MCOL[m]}"></i>`).join("");
+  return `<button type="button" class="drow" data-k="${esc(k)}" aria-pressed="${k===mcSel}"><span class="dl">${esc(k)}<small>${fmt(Math.round(st.p10))} – ${fmt(Math.round(st.p90))}</small></span><span class="track">${dots}<span class="b80" style="left:${pc(st.p10)}%;width:${pc(st.p90)-pc(st.p10)}%;top:34px;height:6px"></span><span class="b50" style="left:${pc(st.p25)}%;width:${Math.max(.6,pc(st.p75)-pc(st.p25))}%;top:18px;height:14px"></span><span class="med" style="left:calc(${pc(st.p50)}% - 1.5px);top:14px;height:22px"></span></span><span class="dv">${fmt(Math.round(st.p50))}</span></button>`}).join("");
+ $("mcAxis").innerHTML=`<span></span><div><span>0</span><span>${fmt(mx/2)}</span><span>${fmt(mx)}</span></div><span style="text-align:right">median</span>`;
+ const o=MC[mcSel];$("mcFanT").textContent=`${mcSel}: year by year`;
+ $("mcProbs").innerHTML=[["Under 1 million still stateless in 2036",o.pStateless1M],["At least 600,000 back in Rakhine",o.pHalfHome],["More than 10,000 lost at sea",o.pDead10k]].map(([l,v])=>`<div class="prob"><span>${l}</span><b>${Math.round(v*100)}%</b><div class="m"><i style="width:${v*100}%"></i></div></div>`).join("")+`<p class="note" style="margin:4px 0 0">Share of simulated runs for ${esc(mcSel)}.</p>`;
+ drawFan()};
+const fanSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");$("mcFan").appendChild(fanSvg);
+const drawFan=()=>{if(!MC)return;const s=fanSvg,W=s.clientWidth,H=s.clientHeight;if(!W)return;const m=$("mcMetric").value,yrs=MC[mcSel].years[m];const nar=W<480,Lm=nar?50:62,R=24,T=14,B=26;
+ const mx=nice(Math.max(1,...Object.values(MC).map(o=>Math.max(...o.years[m].map(v=>v.p90))))*1.05);const x=i=>Lm+i/10*(W-Lm-R),y=v=>T+(1-v/mx)*(H-T-B);let g="";
+ [0,.5,1].forEach(f=>g+=`<line x1="${Lm}" x2="${W-R}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="var(--line)"/><text x="${Lm-6}" y="${y(mx*f)+4}" text-anchor="end">${fmt(mx*f)}</text>`);
+ [0,2,4,6,8,10].forEach(i=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${nar?"’"+String(2026+i).slice(2):2026+i}</text>`);
+ const band=(a,b,op)=>`<polygon points="${yrs.map((v,i)=>`${x(i)},${y(v[a])}`).join(" ")} ${yrs.map((v,i)=>`${x(i)},${y(v[b])}`).reverse().join(" ")}" fill="${MCOL[m]}" fill-opacity="${op}"/>`;
+ g+=band("p90","p10",.22)+band("p75","p25",.45);
+ g+=`<polyline points="${yrs.map((v,i)=>`${x(i)},${y(v.p50)}`).join(" ")}" fill="none" stroke="var(--hl)" stroke-width="3"/>`;
+ g+=`<text x="${x(10)-4}" y="${y(yrs[10].p50)-10}" text-anchor="end">${fmt(Math.round(yrs[10].p50))}</text>`;
+ s.innerHTML=g};
+const fanRO=new ResizeObserver(drawFan);fanRO.observe(fanSvg);
+$("mcGo").addEventListener("click",runMC);$("mcMetric").addEventListener("change",drawMC);$("mcRuns").addEventListener("change",runMC);
+$("mcDist").addEventListener("click",e=>{const b=e.target.closest(".drow");if(b){mcSel=b.dataset.k;drawMC()}});
+const TABS=[["build","t_build","fpBuild"],["mc","t_mc","fpMC"],["map","t_map","fpMap"]];
+const fpTab=t=>{TABS.forEach(([k,b,p])=>{$(b).setAttribute("aria-selected",k===t);$(p).hidden=k!==t});if(t==="mc"){if(!MC)runMC();requestAnimationFrame(drawFan)}if(t==="build")requestAnimationFrame(drawFP);if(t==="map")mapShow();else mapHide()};
+TABS.forEach(([k,b])=>$(b).addEventListener("click",()=>fpTab(k)));
+$("t_build").parentElement.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=TABS.findIndex(([k,b])=>$(b).getAttribute("aria-selected")==="true");const n=(i+(e.key==="ArrowRight"?1:2))%3;fpTab(TABS[n][0]);$(TABS[n][1]).focus()});
+
+/* 3d map */
+const cv=$("map3d"),cx2=cv.getContext("2d");
+const LON0=91.85,LON1=92.60,LAT0=20.70,LAT1=21.50,GS=0.005;
+const KX=104,KY=111,MX=92.22,MY=21.10;
+const toXY=(la,lo)=>[(lo-MX)*KX,(la-MY)*KY];
+const interp=(pts,la)=>{if(la>=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){if(la>=pts[i][0]){const [a,b]=[pts[i-1],pts[i]];return b[1]+(a[1]-b[1])*(la-b[0])/(a[0]-b[0])}}return pts[pts.length-1][1]};
+const COAST=[[21.50,91.965],[21.43,91.975],[21.30,92.02],[21.20,92.06],[21.10,92.10],[21.00,92.15],[20.90,92.215],[20.80,92.265],[20.74,92.30]];
+const NAF=[[21.19,92.262],[21.10,92.278],[21.00,92.29],[20.90,92.318],[20.80,92.33],[20.70,92.35]];
+const type=(la,lo)=>{if(la<LAT0)return 0;if(lo<interp(COAST,la))return 0;if(la<21.19){const n=interp(NAF,la),w=0.004+(21.19-la)*0.016;if(Math.abs(lo-n)<w)return 3;if(lo>n)return la>20.70?2:0;return la>20.74?1:0}return lo<92.262+(la-21.19)*0.5?1:2};
+const nz=(la,lo)=>0.55+0.2*Math.sin(la*97+lo*13)+0.15*Math.sin(lo*151-la*37)+0.1*Math.sin(la*231+lo*190);
+const height=(la,lo,t)=>{if(t===0||t===3)return 0;if(t===1){const c=interp(COAST,la),e=la<21.19?interp(NAF,la):c+0.26,mid=(c+e)/2+0.008,half=Math.max(.02,(e-c)/2),d=(lo-mid)/half;const r=Math.max(0,1-d*d);return 0.19*Math.pow(r,1.3)*nz(la,lo)*(la>21.27?0.55:1)}const d=(lo-92.47)/0.055;return (0.04+0.2*Math.exp(-d*d))*nz(la,lo)*Math.max(0,Math.min(1,(lo-interp(NAF,Math.min(la,21.19))+0.02)/0.06))};
+const CAMPS=[["Kutupalong–Balukhali",21.215,92.150,.122],["",21.228,92.162,.107],["",21.200,92.140,.107],["",21.205,92.165,.107],["",21.188,92.155,.1],["Camp 1E",21.232,92.140,.045],["",21.180,92.170,.087],["Camp 15",21.168,92.148,.0565],["",21.195,92.128,.0715],["Camp 21",21.115,92.155,.025],["Camp 22",21.080,92.190,.025],["Camp 23",21.040,92.140,.02],["Camp 24",21.030,92.236,.04],["Camp 25",21.010,92.242,.02],["Camp 26 Nayapara",20.980,92.252,.0466],["Camp 27",20.955,92.262,.0204]];
+const CW=CAMPS.reduce((a,c)=>a+c[3],0);
+const CRAD=c=>Math.sqrt(c[3]*1000*4.62e-6/Math.PI)*1.18;
+const inCamp=(la,lo)=>CAMPS.some(c=>Math.hypot(c[1]-la,(c[2]-lo)*0.93)<CRAD(c));
+const EX=14;
+const G=[];const NR=Math.round((LAT1-LAT0)/GS),NC=Math.round((LON1-LON0)/GS);
+for(let r=0;r<=NR;r++){G[r]=[];for(let c=0;c<=NC;c++){const la=LAT0+r*GS,lo=LON0+c*GS,t=type(la,lo);G[r][c]={la,lo,t,h:height(la,lo,t)}}}
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const COL={bd0:hex("#2c6a49"),bd1:hex("#6f9a5c"),mm0:hex("#41524a"),mm1:hex("#7d8a72"),camp:hex("#c9a877"),risk:hex("#ff7a85")};
+const QUADS=[];
+for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const a=G[r][c],b=G[r][c+1],d=G[r+1][c],e=G[r+1][c+1];const la=a.la+GS/2,lo=a.lo+GS/2,t=type(la,lo);if(t===0||t===3)continue;
+ const dx=(b.h+e.h-a.h-d.h)/2,dy=(d.h+e.h-a.h-b.h)/2,slope=Math.hypot(dx,dy);const shade=Math.max(.45,Math.min(1.25,.9+(-dx*0.7+dy*0.7)*9));
+ const hm=(a.h+b.h+d.h+e.h)/4,f=Math.min(1,hm/(t===1?0.17:0.4));const lo0=t===1?COL.bd0:COL.mm0,hi0=t===1?COL.bd1:COL.mm1;let base=lo0.map((v,i)=>v+(hi0[i]-v)*f);
+ const camp=t===1&&inCamp(la,lo);if(camp)base=COL.camp;
+ const risk=t===1&&slope>0.006&&(camp||CAMPS.some(k=>Math.hypot(k[1]-la,k[2]-lo)<0.015));
+ QUADS.push({p:[a,b,e,d],t,camp,risk,base,shade,cx:toXY(la,lo)})}
+
+const SH=(()=>{const r=rngOf(1792017),pts=[],sp=0.0021;
+ for(let la=21.14;la<21.27;la+=sp)for(let lo=92.10;lo<92.21;lo+=sp*1.05)pts.push([la+(r()-.5)*sp*.7,lo+(r()-.5)*sp*.7]);
+ for(let la=20.93;la<21.14;la+=sp)for(let lo=92.12;lo<92.28;lo+=sp*1.05)pts.push([la+(r()-.5)*sp*.7,lo+(r()-.5)*sp*.7]);
+ const by=CAMPS.map(()=>[]);pts.forEach(([la,lo])=>{let bi=-1,bd=1;CAMPS.forEach((c,k)=>{const d=Math.hypot(c[1]-la,(c[2]-lo)*0.93)/CRAD(c);if(d<1&&d<bd){bd=d;bi=k}});if(bi>=0&&type(la,lo)===1)by[bi].push({la,lo,d:bd,rot:r()*0.6-0.3,tone:r(),c:r(),h:height(la,lo,1)})});
+ by.forEach(a=>a.sort((x,y)=>x.tone-y.tone));return by})();
+const ROOF=[[217,222,228],[159,183,214],[201,123,74],[190,198,206]];
+const VW={yaw:-18,pitch:50,zoom:2.1,panx:0,pany:0,cla:21.08,clo:92.24};const VW0={...VW};
+const LY={flows:true,cols:true,risk:false,labels:true};
+let MW=0,MH=0,DPR=1,terrain=null,tctx=null,dirty=true;
+const proj=(x0,y0,z)=>{const [ox,oy]=toXY(VW.cla,VW.clo),x=x0-ox,y=y0-oy;const a=VW.yaw*Math.PI/180,p=VW.pitch*Math.PI/180;const xr=x*Math.cos(a)-y*Math.sin(a),yr=x*Math.sin(a)+y*Math.cos(a);const sc=Math.min(MW,MH)/92*VW.zoom;return[MW/2+VW.panx+xr*sc,MH/2+VW.pany-(yr*Math.sin(p)+z*EX*Math.cos(p))*sc*0.98+MH*0.04,yr*Math.cos(p)-z*EX*Math.sin(p)]};
+const P3=(la,lo,h)=>{const [x,y]=toXY(la,lo);return proj(x,y,h)};
+const rgb=(c,k=1)=>`rgb(${Math.round(Math.min(255,c[0]*k))},${Math.round(Math.min(255,c[1]*k))},${Math.round(Math.min(255,c[2]*k))})`;
+const sizeMap=()=>{const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);MW=r.width;MH=r.height;cv.width=MW*DPR;cv.height=MH*DPR;terrain=document.createElement("canvas");terrain.width=cv.width;terrain.height=cv.height;tctx=terrain.getContext("2d");dirty=true};
+const drawTerrain=()=>{const g=tctx;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,MW,MH);
+ const sky=g.createLinearGradient(0,0,0,MH);sky.addColorStop(0,"#040a1e");sky.addColorStop(1,"#071634");g.fillStyle=sky;g.fillRect(0,0,MW,MH);
+ const sea=[[LAT0,LON0],[LAT0,LON1],[LAT1,LON1],[LAT1,LON0]].map(([la,lo])=>P3(la,lo,0));g.beginPath();sea.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();const sg=g.createLinearGradient(0,Math.min(...sea.map(q=>q[1])),0,Math.max(...sea.map(q=>q[1])));sg.addColorStop(0,"#0b2353");sg.addColorStop(1,"#123a78");g.fillStyle=sg;g.fill();
+ const qs=QUADS.map(q=>{const pts=q.p.map(v=>P3(v.la,v.lo,v.h));return{q,pts,d:pts.reduce((s,p)=>s+p[2],0)/4}}).sort((a,b)=>b.d-a.d);
+ qs.forEach(({q,pts})=>{const col=LY.risk&&q.risk?COL.risk:q.base;const k=LY.risk&&q.risk?1:q.shade;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<4;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();const f=rgb(col,k);g.fillStyle=f;g.strokeStyle=f;g.lineWidth=.7;g.fill();g.stroke()});
+ g.setLineDash([5,4]);g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.2;g.beginPath();for(let la=21.5;la>=21.19;la-=0.01){const lo=92.262+(la-21.19)*0.5;const p=P3(la,lo,height(la,lo-0.002,1)+0.005);la===21.5?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1])}g.stroke();g.setLineDash([]);
+ dirty=false};
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?Math.round(n/1e3)+"k":String(Math.round(n));
+let mPre="Status quo",mYear=2026,mData=model(PRE[mPre]),playing=false,lastStep=0,raf=0,visible=false,t0m=performance.now();
+const RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PATHS3={ret:[[21.20,92.155,.25],[21.12,92.235,.8],[21.04,92.30,.5],[20.90,92.40,.8],[20.86,92.50,.4]],rs:[[21.20,92.15,.25],[21.33,92.06,1],[21.445,91.97,.2],[21.47,91.94,3.5]],sea:[[21.03,92.15,.12],[20.98,92.10,.05],[20.86,92.00,.05],[20.72,91.90,.05]]};
+const along=(path,u)=>{const n=path.length-1,f=Math.min(n-1e-6,u*n),i=Math.floor(f),t=f-i;const a=path[i],b=path[i+1];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+const LBL=[["Cox's Bazar",21.43,91.99,.1],["Ukhiya",21.30,92.07,.15],["Teknaf",20.87,92.29,.08],["Naf River",21.15,92.29,.02],["Myanmar · Rakhine",21.10,92.47,.5],["Maungdaw",20.82,92.37,.1],["Buthidaung",20.87,92.52,.3],["Bay of Bengal",20.86,91.98,0],["Bangladesh",21.40,92.20,.2]];
+const flowsAt=y=>{const i=Math.min(9,y-2026);const a=mData[i],b=mData[i+1];return{ret:b.ret-a.ret,rs:b.rs-a.rs,sea:(b.sea-a.sea)+(b.dead-a.dead),dead:b.dead-a.dead}};
+const frame=now=>{if(!visible||mMode==="sat"||!terrain||!terrain.width||!MW){raf=0;return}if(dirty)drawTerrain();const g=cx2;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,MW,MH);g.drawImage(terrain,0,0,MW,MH);
+ const yi=mYear-2026,cur=mData[yi];
+ if(LY.cols){const PER=1500,items=[];const sz=0.00072;
+  CAMPS.forEach((c,ci)=>{const want=Math.round(cur.bd*c[3]/CW/PER),list=SH[ci],cap=list.length;const n=Math.min(cap,want);const peak=Math.min(cap,Math.round(Math.max(...mData.map(d=>d.bd))*c[3]/CW/PER));
+   for(let i=0;i<Math.max(n,peak);i++){const s0=list[i];items.push({s0,on:i<n,d:P3(s0.la,s0.lo,s0.h)[2]})}});
+  items.sort((x,y)=>y.d-x.d);
+  items.forEach(({s0,on})=>{const ca=Math.cos(s0.rot),sa=Math.sin(s0.rot),w=sz*1.5,dpt=sz;const crn=[[-w,-dpt],[w,-dpt],[w,dpt],[-w,dpt]].map(([x,y])=>[s0.la+(x*sa+y*ca),s0.lo+(x*ca-y*sa)*1.07]);
+   const z=s0.h+0.0015,roof=crn.map(([la,lo])=>P3(la,lo,z+0.004)),base=crn.map(([la,lo])=>P3(la,lo,z));
+   if(on){const tc=ROOF[Math.floor(s0.c*ROOF.length)];
+    g.beginPath();g.moveTo(base[0][0],base[0][1]);g.lineTo(base[1][0],base[1][1]);g.lineTo(roof[1][0],roof[1][1]);g.lineTo(roof[0][0],roof[0][1]);g.closePath();g.fillStyle="rgba(40,30,22,.85)";g.fill();
+    g.beginPath();roof.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=`rgb(${tc[0]},${tc[1]},${tc[2]})`;g.fill();
+    const m0=[(roof[0][0]+roof[3][0])/2,(roof[0][1]+roof[3][1])/2],m1=[(roof[1][0]+roof[2][0])/2,(roof[1][1]+roof[2][1])/2];g.beginPath();g.moveTo(m0[0],m0[1]);g.lineTo(m1[0],m1[1]);g.strokeStyle="rgba(0,0,0,.25)";g.lineWidth=.6;g.stroke()}
+   else{g.beginPath();roof.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle="rgba(120,90,60,.35)";g.fill();g.strokeStyle="rgba(230,200,150,.5)";g.lineWidth=.6;g.stroke()}})}
+ if(LY.flows){const fl=flowsAt(mYear),tt=(RED?0:(now-t0m)/1000);
+  const UNIT=5000;
+  const ribbon=(path,v,col,label,lu=0.45,left=false)=>{const N=60,pts=[];for(let i=0;i<=N;i++){const u=i/N,[la,lo,z]=along(path,u);pts.push(P3(la,lo,z+0.02))}
+   const w=v>0?Math.max(2.5,Math.min(34,Math.sqrt(v)/11)):0;
+   g.save();g.lineCap="round";g.lineJoin="round";
+   if(w>0){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+    g.strokeStyle=col;g.globalAlpha=.32;g.lineWidth=w+3;g.stroke();g.globalAlpha=.22;g.lineWidth=w;g.stroke();g.globalAlpha=.7;g.lineWidth=1.2;g.stroke();g.globalAlpha=1;
+    const k=Math.max(1,Math.round(v/UNIT));const n=Math.min(12,k);for(let i=0;i<n;i++){const u=((tt*0.12)+i/n)%1;const [la,lo,z]=along(path,u);const p=P3(la,lo,z+0.03);g.beginPath();g.arc(p[0],p[1],2.4,0,7);g.fillStyle="rgba(255,255,255,.85)";g.fill()}
+    const m=pts[Math.round(N*lu)];g.font='600 12px "IBM Plex Mono",monospace';g.textAlign=left?"right":"left";g.lineWidth=4;g.strokeStyle="rgba(3,7,22,.9)";g.fillStyle=col;const tx=`${fmtK(v)} ${label}`;const lx=left?m[0]-w/2-6:m[0]+w/2+6;g.strokeText(tx,lx,m[1]);g.fillText(tx,lx,m[1])}
+   else{g.setLineDash([3,6]);g.strokeStyle=col;g.globalAlpha=.35;g.lineWidth=1.5;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
+   g.restore()};
+  const pile=(la,lo,z,parts,title,dx,dy)=>{const p=P3(la,lo,z);const total=parts.reduce((t,q)=>t+q[0],0);if(total<UNIT)return;const per=10,sp=6,rows=Math.ceil(Math.min(400,Math.floor(total/UNIT))/per),down=p[1]-rows*sp<40;let x0=Math.max(8,Math.min(p[0]+dx,MW-(MW<640?16:66)-per*sp)),y0=down?Math.max(p[1],50)+16:p[1]+dy,i=0;
+   g.save();parts.forEach(([v,col])=>{const n=Math.floor(v/UNIT);for(let j=0;j<n&&i<400;j++,i++){const cx=x0+(i%per)*sp,cy=down?y0+Math.floor(i/per)*sp:y0-Math.floor(i/per)*sp;g.beginPath();g.arc(cx,cy,2.3,0,7);g.fillStyle=col;g.fill()}});
+   g.font='600 12px "IBM Plex Mono",monospace';g.textAlign="left";g.lineWidth=4;g.lineJoin="round";g.strokeStyle="rgba(3,7,22,.9)";g.fillStyle="#ffffff";const ty=down?y0-10:y0-Math.ceil(Math.max(i,1)/per)*sp-6;const tx=`${MW<520?title.split(" ")[0]:title} ${fmtK(total)}`;const tw=g.measureText(tx).width,tx0=Math.min(x0-3,MW-tw-8);g.strokeText(tx,tx0,ty);g.fillText(tx,tx0,ty);g.restore()};
+  ribbon(PATHS3.sea,fl.sea,"#b9c4ef","by sea");ribbon(PATHS3.rs,fl.rs,"#ffe14a","resettled",0.3,true);ribbon(PATHS3.ret,fl.ret,"#86f2bd","→ Rakhine");
+  const c=mData[mYear-2026];
+  pile(20.86,92.53,0.4,[[c.ret,"#86f2bd"]],"Returned",14,-4);
+  pile(20.76,91.93,0,[[c.sea,"#b9c4ef"],[c.dead,"#ff7a85"]],"Left by sea",8,-14);
+  if(c.rs>=UNIT){const a=P3(21.445,91.97,0.2),b=P3(21.40,92.24,0.3);g.save();g.setLineDash([2,4]);g.strokeStyle="rgba(255,225,74,.6)";g.lineWidth=1.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore()}pile(21.40,92.24,0.3,[[c.rs,"#ffe14a"]],"Resettled abroad",6,-4)}
+ if(LY.labels){g.font='600 13px "IBM Plex Sans",sans-serif';g.textAlign="center";g.lineWidth=4;g.lineJoin="round";g.miterLimit=2;g.strokeStyle="rgba(3,7,22,.85)";
+  LBL.forEach(([t,la,lo,z])=>{const p=P3(la,lo,z);g.fillStyle=t.startsWith("Bay")||t.startsWith("Naf")?"#9fc3ff":"#ffffff";g.strokeText(t,p[0],p[1]);g.fillText(t,p[0],p[1])});
+  if(LY.cols){g.font='600 12px "IBM Plex Mono",monospace';const uk=CAMPS.slice(0,9).reduce((t,c)=>t+c[3],0)/CW,tk=1-uk;(MW<520?[["Camp 26",cur.bd*.0466/CW,20.98,92.31,1]]:[["Ukhiya camps (1–20)",cur.bd*uk,21.205,92.05,-1],["Teknaf camps (21–27)",cur.bd*tk,21.02,92.05,-1],["Camp 26 Nayapara",cur.bd*.0466/CW,20.98,92.33,1]]).forEach(([t,v,la,lo,al])=>{const p=P3(la,lo,0.2);g.textAlign=al<0?"right":"left";const tx=`${t} ${fmtK(v)}`;const tw=g.measureText(tx).width;let x=p[0];if(al<0&&x-tw<8){g.textAlign="left";x=8}if(al>0&&x+tw>MW-60)x=MW-60-tw;g.fillStyle="#ffe14a";g.strokeText(tx,x,p[1]);g.fillText(tx,x,p[1])});g.textAlign="center"}
+  const bc=P3(21.47,91.88,0);g.font='12px "IBM Plex Mono",monospace';g.fillStyle="#b3bde6";g.strokeText("↖ Bhasan Char ~35,000",bc[0]+40,bc[1]);g.fillText("↖ Bhasan Char ~35,000",bc[0]+40,bc[1])}
+ raf=(RED&&!playing)?0:requestAnimationFrame(frame)};
+const kick=()=>{if(visible&&!raf)raf=requestAnimationFrame(frame)};
+const mapStats=()=>{satUpdate();const c=mData[mYear-2026],fl=flowsAt(mYear);$("mapYr").textContent=mYear;$("mapYear").value=mYear;
+ $("mapStats").innerHTML=[["#bfe0ff","In Bangladesh camps",c.bd],["#86f2bd","Returned to Rakhine",c.ret],["#ffe14a","Resettled abroad",c.rs],["#b9c4ef","Left by sea, alive",c.sea],["#ff7a85","Dead or missing at sea",c.dead]].map(([col,l,v])=>`<div class="mstat"><span class="dot" style="background:${col}"></span><span>${l}</span><b>${fmtK(v)}</b></div>`).join("")+`<p class="note" style="margin:8px 0 0">Ribbon width shows how many people take each route ${mYear<2036?`in ${mYear}–${mYear+1}`:"in the final year"}: ${fmtK(fl.ret)} returning across the Naf, ${fmtK(fl.rs)} resettled via Cox's Bazar, ${fmtK(fl.sea)} leaving by sea. Dots collect where people end up: <b style="color:var(--ink)">one dot = 5,000 people</b>; coral dots are those lost at sea.</p>`};
+const setYear=y=>{mYear=y;mapStats();kick()};
+$("mapPre").innerHTML=Object.keys(PRE).map(k=>`<option>${esc(k)}</option>`).join("");
+$("mapPre").addEventListener("change",e=>{mPre=e.target.value;mData=model(PRE[mPre]);mapStats();kick()});
+$("mapYear").addEventListener("input",e=>{stopPlay();setYear(+e.target.value)});
+let playT=0;const stopPlay=()=>{playing=false;clearInterval(playT);$("mapPlay").textContent="Play"};
+$("mapPlay").addEventListener("click",()=>{if(playing){stopPlay();return}playing=true;$("mapPlay").textContent="Pause";if(mYear>=2036)setYear(2026);playT=setInterval(()=>{if(mYear<2036)setYear(mYear+1);else stopPlay()},1300);kick()});
+const LAYERS=[["flows","Routes and arrivals"],["cols","Camp shelters"],["risk","Landslide-prone slopes"],["labels","Labels"]];
+const layerR=()=>{$("mapLayers").innerHTML=LAYERS.map(([k,t])=>`<button type="button" class="chip" data-ly="${k}" aria-pressed="${LY[k]}">${t}</button>`).join("")};
+$("mapLayers").addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;LY[b.dataset.ly]=!LY[b.dataset.ly];if(b.dataset.ly==="risk")dirty=true;layerR();kick();satUpdate()});
+const nudge=(k,v,mn,mx)=>{VW[k]=Math.max(mn,Math.min(mx,VW[k]+v));dirty=true;kick()};
+$("mvL").onclick=()=>nudge("yaw",-15,-720,720);$("mvR").onclick=()=>nudge("yaw",15,-720,720);$("mvU").onclick=()=>nudge("pitch",8,25,88);$("mvD").onclick=()=>nudge("pitch",-8,25,88);$("mvI").onclick=()=>nudge("zoom",.2,.6,3);$("mvO").onclick=()=>nudge("zoom",-.2,.6,3);$("mv0").onclick=()=>{Object.assign(VW,VW0);dirty=true;kick()};$("mvW").onclick=()=>{Object.assign(VW,{...VW0,zoom:1.3,cla:21.10,clo:92.22});dirty=true;kick()};
+let drag=null;cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw:VW.yaw,pitch:VW.pitch,touch:e.pointerType==="touch"};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;VW.yaw=drag.yaw+(e.clientX-drag.x)*0.35;if(!drag.touch)VW.pitch=Math.max(25,Math.min(88,drag.pitch-(e.clientY-drag.y)*0.25));dirty=true;kick()});
+cv.addEventListener("pointerup",()=>drag=null);cv.addEventListener("pointercancel",()=>drag=null);
+const mapRO=new ResizeObserver(()=>{if(!$("fpMap").hidden){sizeMap();kick()}});mapRO.observe($("mapbox"));
+const mapIO=new IntersectionObserver(es=>{const on=es[0].isIntersecting&&!$("fpMap").hidden;visible=on;if(on)kick()});mapIO.observe($("mapbox"));
+function mapShow(){if(SAT.state==="ok"&&!userPicked&&mMode!=="sat"){setMode("sat");mapStats();return}requestAnimationFrame(()=>{if(mMode==="sat"&&SAT.map){SAT.map.invalidateSize();visible=false;mapStats()}else{sizeMap();visible=true;mapStats();kick()}})}
+function mapHide(){visible=false;stopPlay()}
+
+/* satellite map (Leaflet + Esri imagery; loads where the page may fetch tiles, e.g. GitHub Pages) */
+let mMode="3d",userPicked=false;const SAT={state:"loading",map:null,grp:null};
+const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",ESRIREF="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
+const viewsR=()=>{$("mapViews").innerHTML=[["sat","Satellite"],["3d","3D sketch"]].map(([k,t])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${mMode===k}"${k==="sat"&&SAT.state!=="ok"?" disabled":""}>${t}${k==="sat"&&SAT.state==="loading"?" (loading)":""}</button>`).join("")};
+const setMode=m=>{mMode=m;const sat=m==="sat";$("sat").hidden=!sat;$("map3d").style.display=sat?"none":"";$("mapctl").style.display=sat?"none":"";$("maphint").style.display=sat?"none":"";viewsR();if(sat){visible=false;if(SAT.map)SAT.map.invalidateSize();satUpdate()}else if(!$("fpMap").hidden){sizeMap();visible=true;kick()}};
+$("mapViews").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&!b.disabled){userPicked=true;setMode(b.dataset.v)}});
+const satFail=why=>{SAT.state="fail";const n=$("satNote");n.hidden=false;n.textContent=why;if(mMode==="sat")setMode("3d");viewsR()};
+const satInit=()=>{try{const L=window.L;const m=L.map("sat",{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([21.10,92.20],11);
+  const t=L.tileLayer(ESRI,{maxZoom:18,attribution:"Imagery © Esri, Maxar, Earthstar Geographics, and the GIS user community"}).addTo(m);L.tileLayer(ESRIREF,{maxZoom:18,opacity:.9}).addTo(m);
+  let got=false;t.on("tileload",()=>{if(!got){got=true;SAT.state="ok";viewsR();if(!$("fpMap").hidden&&mMode!=="sat")setMode("sat")}});
+  setTimeout(()=>{if(!got)satFail("Satellite imagery could not load here. It works on the GitHub Pages version of this site; this page blocks outside map tiles, so the 3D sketch is shown instead.")},6000);
+  SAT.map=m;SAT.grp=L.layerGroup().addTo(m);
+  L.marker([22.37,91.40],{icon:L.divIcon({className:"",html:'<div class="pilelbl">Bhasan Char · ~35,000 · relocation halted</div>',iconSize:[260,16],iconAnchor:[0,8]})}).addTo(m);
+  satUpdate()}catch(err){satFail("Satellite map failed to start; showing the 3D sketch.")}};
+const loadSat=()=>{const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";let cssBad=false;css.onerror=()=>{cssBad=true;satFail("Satellite imagery loads on the GitHub Pages version of this site. This page blocks outside map styles and tiles, so the 3D sketch is shown instead.")};document.head.appendChild(css);
+ const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=()=>{if(!cssBad)satInit()};sc.onerror=()=>satFail("The map library could not load, so the 3D sketch is shown instead.");document.head.appendChild(sc)};
+function satUpdate(){if(!SAT.map||!SAT.grp||!window.L)return;const L=window.L,g=SAT.grp;g.clearLayers();const cur=mData[mYear-2026],fl=flowsAt(mYear),peak=Math.max(...mData.map(d=>d.bd));
+ if(LY.cols)CAMPS.forEach(c=>{const pop=cur.bd*c[3]/CW,f=pop/(peak*c[3]/CW||1);L.circle([c[1],c[2]],{radius:CRAD(c)*111000,color:"#ffe14a",weight:1,opacity:.8,fillColor:"#ffe14a",fillOpacity:.08+.32*f}).bindTooltip(`${c[0]||"Kutupalong–Balukhali area"}: ${fmtK(pop)} (modelled)`,{className:"rtip"}).addTo(g)});
+ if(LY.labels){const uk=CAMPS.slice(0,9).reduce((t,c)=>t+c[3],0)/CW;[["Ukhiya camps (1–20)",cur.bd*uk,21.205,92.10],["Teknaf camps (21–27)",cur.bd*(1-uk),21.02,92.11]].forEach(([t,v,la,lo])=>L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="pilelbl" style="color:#ffe14a;text-align:right">${esc(t)} ${fmtK(v)}</div>`,iconSize:[220,16],iconAnchor:[220,8]})}).addTo(g))}
+ if(LY.flows){const UNIT=5000;const route=(path,v,col,lab)=>{const ll=path.map(p=>[p[0],p[1]]);if(v<=0){L.polyline(ll,{color:col,weight:1.5,opacity:.4,dashArray:"3 6"}).addTo(g);return}const w=Math.max(3,Math.min(34,Math.sqrt(v)/11));
+   L.polyline(ll,{color:col,weight:w,opacity:.38,lineCap:"round",lineJoin:"round"}).addTo(g);L.polyline(ll,{color:"#ffffff",weight:2,opacity:.85,className:RED?"":"flowline"}).addTo(g);
+   const mid=ll[Math.floor(ll.length/2)];L.tooltip({permanent:true,direction:"right",className:"rtip",offset:[w/2+4,0]}).setLatLng(mid).setContent(`${fmtK(v)} ${lab}`).addTo(g)};
+  route(PATHS3.sea,fl.sea,"#b9c4ef","by sea");route(PATHS3.rs,fl.rs,"#ffe14a","resettled");route(PATHS3.ret,fl.ret,"#86f2bd","→ Rakhine");
+  const pile=(la,lo,parts,title)=>{const total=parts.reduce((t,q)=>t+q[0],0);if(total<UNIT)return;let dots="",i=0;parts.forEach(([v,col])=>{for(let j=0;j<Math.floor(v/UNIT)&&i<400;j++,i++)dots+=`<i style="background:${col}"></i>`});const rows=Math.ceil(i/10);
+   L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="pilelbl">${esc(title)} ${fmtK(total)}</div><div class="pile">${dots}</div>`,iconSize:[160,rows*6+18],iconAnchor:[0,rows*6+18]})}).addTo(g)};
+  pile(20.86,92.53,[[cur.ret,"#86f2bd"]],"Returned");pile(20.74,91.92,[[cur.sea,"#b9c4ef"],[cur.dead,"#ff7a85"]],"Left by sea");pile(21.46,91.985,[[cur.rs,"#ffe14a"]],"Resettled abroad")}}
+viewsR();loadSat();
+layerR();
+if(location.hash==="#monte-carlo")fpTab("mc");if(location.hash==="#map")fpTab("map");
 
 const PATHS=[
 {t:"Return to Rakhine",lk:1,ev:"The ICJ ordered safe, voluntary and dignified return. Myanmar cleared 180,000 names in 2025.",bl:"Myanmar rejects the ruling, and the Arakan Army now holds 14 of 17 townships. About 400,000 Rohingya still in Rakhine face alleged abuses there.",s:[28,29,8]},
