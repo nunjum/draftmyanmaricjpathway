@@ -4,16 +4,19 @@ An evidence page on the Rohingya after the International Court of Justice judgme
 
 It covers what the ruling means for about 1.2 million Rohingya refugees in Cox's Bazar and Bhasan Char, Bangladesh: possible futures, biometric refugee data, food rations, climate risk, education, economics, and the business groups that fund Myanmar's military.
 
-## Sections
+## Pages
 
-| Section | What it contains |
+The site is one `index.html` with a separate page for each section, switched from the top menu. Each page has its own link, for example `…/#findings` or `…/#research-sanctions`.
+
+| Page | What it contains |
 |---|---|
-| Overview | The ruling in brief, and a topic filter (the ruling, biometric data, food, climate, education, economy and protection, military finances) |
+| Overview | The ruling in brief, four key figures, and links to every page |
 | Future pathways | **Explore a scenario:** set ICJ compliance, Arakan Army safety guarantees, restored citizenship, Bangladeshi work rights, aid funding and resettlement places, and see where people could be by 2036. **Range of outcomes:** each of five scenarios calculated 200–3,000 times with uncertain inputs. **Map:** the scenarios year by year on a satellite map (GitHub Pages). Six cards assess each pathway against evidence |
-| Findings | 20 findings sorted as *most urgent*, *urgent* or *contested or unconfirmed*, each with what the record says, what needs attention, and its sources |
+| Findings | A topic filter (the ruling, biometric data, food, climate, education, economy and protection, military finances) and 20 findings sorted as *most urgent*, *urgent* or *contested or unconfirmed*, each with what the record says, what needs attention, and its sources |
 | Then and now | Four facts compared over time |
 | Topics | Six topics in depth: the ICJ vote, where refugee biometric data goes, a ration chart with a household calculator, monsoon data, education funding, and a Sayari map of military-owned companies |
-| Research | Six research questions, each with a full write-up (search notes, summary, evidence, findings, analysis, implications, gaps) and a copy-ready prompt for a longer AI research run |
+| Research | Six research questions, each with its own full-width write-up and link (`#research-biometrics`, `#research-rations`, `#research-sanctions`, `#research-climate`, `#research-reparations`, `#research-futures`): search notes, summary, evidence, findings, gaps, analysis and implications, plus a copy-ready prompt for a longer AI research run |
+| Method | Tools used, where sources disagree, suggested updates to the Ethical Tech Lab prompt, and a comparison of the research tools |
 | Sources | Every source used, linked |
 
 ## Run it

@@ -56,6 +56,40 @@ header nav a:hover,header nav a:focus-visible{background:var(--soft);outline:non
 .log .ok{color:var(--green)}.log .warn{color:var(--red)}.log .info{color:var(--blue)}
 .prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
 .note{font-size:14px;color:var(--mute)}
+main{min-height:calc(100vh - 140px)}
+main>section[hidden]{display:none}
+header .brand{text-decoration:none}
+header nav a[aria-current=page]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--hl)}
+.kfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+.kfig div{background:var(--bg);padding:14px 16px}
+.kfig b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:700;line-height:1.1;white-space:nowrap}
+.kfig span{font-size:14px;color:var(--mute)}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pcard{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none;min-height:44px}
+.pcard:hover,.pcard:focus-visible{border-color:var(--ink);outline:none}
+.pcard b{display:block;font-size:17px}
+.pcard span{font-size:14px;color:var(--mute)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}
+.pager a:hover,.pager a:focus-visible{border-color:var(--ink);outline:none}
+.pager small{color:var(--mute);font-size:13px}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 26px}
+.qcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px}
+.qcard b{display:block;font-size:16px}
+.qcard span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.qcard[aria-current=true]{border-color:var(--hl);box-shadow:inset 0 -3px 0 var(--hl)}
+.qcard:hover,.qcard:focus-visible{border-color:var(--ink);outline:none}
+.wunav button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:8px 0;cursor:pointer;min-height:36px}
+.wunav button:hover,.wunav button:focus-visible{color:var(--ink);text-decoration:underline;outline:none}
+.wuhead h3{font-size:clamp(24px,2.8vw,32px);line-height:1.15;max-width:40ch}
+.wugrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.wugrid>div{display:grid;gap:22px}
+.wugrid aside{display:grid;gap:22px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
+@media(min-width:901px){.wugrid aside{position:sticky;top:80px}}
+.wugrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.wu .sum{font-size:18px;line-height:1.6}
+@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wugrid,.wugrid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.qgrid,.pcards{grid-template-columns:minmax(0,1fr)}}
 .filter{margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;display:grid;gap:10px}
 .filter .chips{padding:0}
 .flabel{font-size:14px;font-weight:600;color:var(--mute)}
@@ -270,23 +304,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px
 </head>
 <body>
 <header><div class="wrap">
-<span class="brand"><b>After the Verdict</b></span>
-<nav aria-label="Sections"><a href="#run">Overview</a><a href="#futurepathways">Future pathways</a><a href="#findings">Findings</a><a href="#recheck">Then and now</a><a href="#modules">Topics</a><a href="#research">Research</a><a href="#sources">Sources</a></nav>
+<a class="brand" href="#overview"><b>After the Verdict</b></a>
+<nav aria-label="Pages" id="mainnav"></nav>
 </div></header>
 
 <main>
-<section class="band hero" id="run"><div class="narrow">
+<section class="band hero" id="run" data-view="overview"><div class="narrow">
 <h1>After the Verdict: The Rohingya, the Court and What Comes Next</h1>
 <p class="sub">On 19 November 2026 the International Court of Justice found Myanmar responsible for genocide against the Rohingya. This page sets out what the public record shows eleven days later: the ruling, the camps in Bangladesh, and the futures that remain possible.</p>
-<div class="filter">
-<span class="flabel">Show findings on</span>
-<div class="chips" id="chips" role="group" aria-label="Topics"></div>
-<p class="note" id="log" aria-live="polite" style="margin:0"></p>
+<div class="kfig">
+<div><b>9–6</b><span>judges finding genocide, 19 Nov 2026</span></div>
+<div><b>1,202,034</b><span>Rohingya registered in Bangladesh</span></div>
+<div><b>830,000</b><span>refugee records sent to Myanmar, 2018–21</span></div>
+<div><b>$710.5M</b><span>2026 appeal, 26% below 2025</span></div>
 </div>
+<h2 style="margin-top:34px;font-size:24px">Explore the evidence</h2>
+<div class="pcards" id="pcards"></div>
 <p class="note" style="margin-top:10px">Sources: web search, Tavily search and extraction, and the Sayari corporate graph. Compiled 30 November 2026.</p>
 </div></section>
 
-<section class="band" id="futurepathways" style="background:var(--soft);border-top:1px solid var(--line)"><div class="wrap">
+<section class="band" id="futurepathways" data-view="future-pathways" hidden><div class="wrap">
 <h2>What realistically happens to 1.2 million people?</h2>
 <p>Explore one scenario, see the range of possible outcomes across many model runs, or view the changes on a map. The six cards below assess each pathway against current evidence.</p>
 <div class="fptabs" role="tablist" aria-label="Future pathways views"><button class="fptab" role="tab" id="t_build" aria-selected="true" aria-controls="fpBuild">Explore a scenario</button><button class="fptab" role="tab" id="t_mc" aria-selected="false" aria-controls="fpMC">Range of outcomes</button><button class="fptab" role="tab" id="t_map" aria-selected="false" aria-controls="fpMap">Map</button></div>
@@ -350,8 +387,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px
 </div></section>
 
 
-<section class="band" id="findings"><div class="wrap">
+<section class="band" id="findings" data-view="findings" hidden><div class="wrap">
 <h2>What the record shows</h2>
+<div class="filter">
+<span class="flabel">Show findings on</span>
+<div class="chips" id="chips" role="group" aria-label="Topics"></div>
+<p class="note" id="log" aria-live="polite" style="margin:0"></p>
+</div>
 <div class="tiers" id="tiers"></div>
 <div class="tally">
 <ul id="tallyList"></ul>
@@ -360,35 +402,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding:22px max(5vw,16px
 <div class="list" id="list"></div>
 </div></section>
 
-<section class="band" id="recheck" style="background:var(--soft)"><div class="wrap">
+<section class="band" id="recheck" data-view="then-and-now" hidden><div class="wrap">
 <h2>Then and now</h2>
 <p>How key facts have changed.</p>
 <div class="recheck" id="rc"></div>
 </div></section>
 
-<section class="band" id="modules"><div class="wrap">
+<section class="band" id="modules" data-view="topics" hidden><div class="wrap">
 <h2>Topics in depth</h2>
 <p>Six topics. Open one to explore its data.</p>
 <div class="cats" id="cats"></div>
 <div class="drawer" id="drawer" hidden></div>
 </div></section>
 
-<section class="band" id="research" style="border-top:1px solid var(--line)"><div class="wrap">
-<h2>From evidence to research question</h2>
-<p>Six questions this evidence raises. Each has a short research write-up: how it was searched, a summary, the evidence, findings, analysis and implications. Analysis and implications are this project's interpretation of the cited evidence.</p>
-<div class="rq">
-<div class="opts" id="rqs"></div>
-<div class="wucol"><div class="wubar"><nav class="wunav" id="wunav" aria-label="Write-up sections"></nav><button class="btn ghost" id="copyWU" type="button">Copy write-up</button></div>
+<section class="band" id="research" data-view="research" hidden><div class="wrap">
+<h2>Research questions</h2>
+<p>Six questions this evidence raises. Each has its own write-up: how it was searched, a summary, the evidence, findings, analysis and implications. Analysis and implications are this project's interpretation of the cited evidence.</p>
+<div class="qgrid" id="rqs" role="list"></div>
+<div class="wubar"><div class="wunav" id="wunav" aria-label="Jump to"></div><button class="btn ghost" id="copyWU" type="button">Copy write-up</button></div>
 <article class="wu" id="wu" aria-live="polite"></article>
-<details class="deeper"><summary>Prompt for a longer AI research run on this question</summary><div style="display:flex;justify-content:flex-end;margin:10px 0"><button class="btn ghost" id="copy" type="button">Copy prompt</button></div><pre id="brief"></pre></details></div>
-</div>
-<h3 style="margin-top:34px">Suggested updates to the Ethical Tech Lab prompt</h3>
-<div class="scroll"><table><thead><tr><th>Add</th><th>Why this topic exposed the gap</th></tr></thead><tbody id="tool"></tbody></table></div>
-<h3 style="margin-top:34px">Tool comparison for this run</h3>
-<div class="scroll"><table><thead><tr><th>Tool</th><th>What it added here</th><th>Limit it showed</th></tr></thead><tbody id="tools"></tbody></table></div>
+<details class="deeper"><summary>Prompt for a longer AI research run on this question</summary><div style="display:flex;justify-content:flex-end;margin:10px 0"><button class="btn ghost" id="copy" type="button">Copy prompt</button></div><pre id="brief"></pre></details>
 </div></section>
 
-<section class="band" id="sources" style="background:var(--soft)"><div class="wrap">
+<section class="band" id="method" data-view="method" hidden><div class="wrap">
+<h2>Method</h2>
+<p>How this page was researched, where the sources disagree, and what the work suggests for the Ethical Tech Lab's AI research prompt.</p>
+<h3 style="margin-top:24px">Sources and tools</h3>
+<p>Compiled 30 November to 6 December 2026 from public reporting, UN and NGO documents, and legal commentary. Searches used web search and Tavily (search and full-page extraction); company ownership, sanctions and trade records came from the Sayari corporate graph. Every finding links to its sources, and the scenario model's assumptions are listed in the README.</p>
+<h3 style="margin-top:28px">Where sources disagree</h3>
+<div class="scroll"><table><thead><tr><th>Figure</th><th>Values found</th><th>Likely reason</th></tr></thead><tbody id="contra"></tbody></table></div>
+<h3 style="margin-top:28px">Suggested updates to the Ethical Tech Lab prompt</h3>
+<div class="scroll"><table><thead><tr><th>Add</th><th>Why this topic exposed the gap</th></tr></thead><tbody id="tool"></tbody></table></div>
+<h3 style="margin-top:28px">Tool comparison for this run</h3>
+<div class="scroll"><table><thead><tr><th>Tool</th><th>What it added here</th><th>Limit it showed</th></tr></thead><tbody id="tools"></tbody></table></div>
+<h3 style="margin-top:28px">Note on the Lab prompt</h3>
+<p>The Ethical Tech Lab LinkedIn post could not be retrieved during this work, so the research questions were built independently. Re-run them through the Lab's prompt to compare.</p>
+</div></section>
+
+<section class="band" id="sources" data-view="sources" hidden><div class="wrap">
 <h2>Sources</h2>
 <ol class="srcs" id="srcs"></ol>
 </div></section>
@@ -667,21 +718,28 @@ DELIVERABLES
 - 3 sub-questions and a feasible capstone method.
 - Table of 15+ sources with date, type and reliability.
 - Data points for a dashboard, each with source and date.`;
-const SECS=[["s-search","Search notes"],["s-sum","Summary"],["s-ev","Evidence"],["s-fi","Findings"],["s-an","Analysis"],["s-im","Implications"],["s-gap","Gaps"]];
+const SECS=[["s-search","Search notes"],["s-sum","Summary"],["s-ev","Evidence"],["s-fi","Findings"],["s-gap","Gaps"],["s-an","Analysis"],["s-im","Implications"]];
 const srcLinks=ix=>ix.length?ix.map(i=>`<a href="${esc(S[i][1])}">${esc(S[i][0])}</a>`).join(" · "):"This page's scenario model";
 const wuR=r=>{const n=new Set(r.ev.flatMap(e=>e[1])).size;
- $("wunav").innerHTML=SECS.map(([id,t])=>`<a href="#${id}">${t}</a>`).join("");
- $("wu").innerHTML=`<div class="wuhead"><h3>${esc(r.q)}</h3><p class="note" style="margin:0">Lens: ${esc(r.lens)}</p></div>
-<section id="s-search"><h4>Search notes</h4><div class="slog"><div><b>${r.search.queries.length}</b><span>searches</span></div><div><b>${n}</b><span>sources cited</span></div><div><b>${r.ev.length}</b><span>pieces of evidence</span></div></div><p class="qlist" style="margin:0 0 6px">Tools: ${esc(r.search.tools)}</p><p class="qlist" style="margin:0">Searches: ${r.search.queries.map(x=>`<code>${esc(x)}</code>`).join(" · ")}</p></section>
-<section id="s-sum"><h4>Summary</h4><p style="margin:0">${esc(r.sum)}</p></section>
+ $("wunav").innerHTML=SECS.map(([id,t])=>`<button type="button" data-to="${id}">${t}</button>`).join("");
+ $("wu").innerHTML=`<div class="wuhead"><h3>${esc(r.q)}</h3><p class="note" style="margin:6px 0 0">Lens: ${esc(r.lens)}</p></div>
+<section id="s-search"><h4>Search notes</h4><div class="slog"><div><b>${r.search.queries.length}</b><span>searches</span></div><div><b>${n}</b><span>sources cited</span></div><div><b>${r.ev.length}</b><span>pieces of evidence</span></div><div><b>${r.fi.length}</b><span>findings</span></div></div><p class="qlist" style="margin:0 0 6px">Tools: ${esc(r.search.tools)}</p><p class="qlist" style="margin:0">Searches: ${r.search.queries.map(x=>`<code>${esc(x)}</code>`).join(" · ")}</p></section>
+<div class="wugrid"><div>
+<section id="s-sum"><h4>Summary</h4><p class="sum" style="margin:0">${esc(r.sum)}</p></section>
 <section id="s-ev"><h4>Evidence</h4><ul>${r.ev.map(([t,ix])=>`<li>${esc(t)}<br><span class="src">${srcLinks(ix)}</span></li>`).join("")}</ul></section>
+</div><aside>
 <section id="s-fi"><h4>Findings</h4><ol>${r.fi.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></section>
+<section id="s-gap"><h4>Gaps</h4><ul>${r.gaps.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
+</aside></div>
+<div class="wugrid2">
 <section id="s-an" class="interp"><h4>Analysis</h4><p style="margin:0">${esc(r.an)}</p><p class="note" style="margin:6px 0 0">This project's interpretation of the evidence above.</p></section>
 <section id="s-im" class="interp"><h4>Implications</h4><ul>${r.im.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
-<section id="s-gap"><h4>Gaps</h4><ul>${r.gaps.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`};
+</div>`};
+$("wunav").addEventListener("click",e=>{const b=e.target.closest("[data-to]");if(b)$(b.dataset.to).scrollIntoView({behavior:RED?"auto":"smooth",block:"start"})});
 const wuText=r=>[r.q,"","Lens: "+r.lens,"","SEARCH NOTES","Tools: "+r.search.tools,"Searches: "+r.search.queries.join("; "),"","SUMMARY",r.sum,"","EVIDENCE",...r.ev.map(([t,ix])=>"- "+t+(ix.length?" ["+ix.map(i=>S[i][0]+" "+S[i][1]).join("; ")+"]":" [scenario model]")),"","FINDINGS",...r.fi.map((t,i)=>`${i+1}. ${t}`),"","ANALYSIS (project interpretation)",r.an,"","IMPLICATIONS",...r.im.map(t=>"- "+t),"","GAPS",...r.gaps.map(t=>"- "+t)].join("\n");
-const rqR=()=>{const r=RQ.find(x=>x.id===cur);$("rqs").innerHTML=RQ.map(x=>`<button type="button" class="node" data-q="${x.id}" aria-pressed="${x.id===cur}"><b>${esc(x.t)}${x.rec?" · recommended":""}</b><small style="font-family:inherit;font-size:14px">${esc(x.q)}</small></button>`).join("");wuR(r);$("brief").textContent=brief(r)};
-$("rqs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){cur=b.dataset.q;rqR();if(innerWidth<900)$("wu").scrollIntoView({block:"start"})}});rqR();
+const QSLUG={a:"biometrics",b:"rations",c:"sanctions",d:"climate",e:"reparations",f:"futures"};
+const rqR=()=>{const r=RQ.find(x=>x.id===cur);$("rqs").innerHTML=RQ.map(x=>`<a role="listitem" class="qcard" href="#research-${QSLUG[x.id]}" aria-current="${x.id===cur}"><b>${esc(x.t)}</b><span>${x.rec?"Recommended · ":""}${x.ev.length} pieces of evidence</span></a>`).join("");wuR(r);$("brief").textContent=brief(r)};
+rqR();
 const copyBtn=(id,get,label)=>$(id).addEventListener("click",()=>{const b=$(id);navigator.clipboard.writeText(get()).then(()=>b.textContent="Copied",()=>b.textContent="Select the text to copy");setTimeout(()=>b.textContent=label,2000)});
 copyBtn("copy",()=>$("brief").textContent,"Copy prompt");copyBtn("copyWU",()=>wuText(RQ.find(x=>x.id===cur)),"Copy write-up");
 $("tool").innerHTML=[["A currency gate","The ruling is 11 days old. Make the agent date every fact and flag anything newer than its training."],["A do-no-harm screen","For a genocide-surviving population, ask what could go wrong if the research is published: identifiable data, camp locations, sources at risk."],["An affected-voices check","Most material comes from agencies and courts. Require a share of Rohingya-led sources."],["A dissent pass","Six of fifteen judges dissented. Ask for the strongest opposing reading."],["A contradiction log","Population, learning-centre and funding figures disagree across sources."],["A dashboard handoff","End with data points plus source and date, so research flows into the build."]].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("");
@@ -824,7 +882,7 @@ $("mapLayers").addEventListener("click",e=>{const b=e.target.closest("[data-ly]"
 function mapShow(){requestAnimationFrame(()=>{if(SAT.map)SAT.map.invalidateSize();mapStats()})}
 function mapHide(){stopPlay()}
 layerR();loadSat();
-if(location.hash==="#monte-carlo")fpTab("mc");if(location.hash==="#map")fpTab("map");
+
 
 const PATHS=[
 {t:"Return to Rakhine",lk:1,ev:"The ICJ ordered safe, voluntary and dignified return. Myanmar cleared 180,000 names in 2025.",bl:"Myanmar rejects the ruling, and the Arakan Army now holds 14 of 17 townships. About 400,000 Rohingya still in Rakhine face alleged abuses there.",s:[28,29,8]},
@@ -837,6 +895,25 @@ const PATHS=[
 $("paths").innerHTML=PATHS.map(p=>`<div class="pc"><h3>${esc(p.t)}</h3><div class="pips" aria-label="Likelihood in five years: ${p.lk} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=p.lk?"on":""}"></i>`).join("")}<span>&nbsp;${["","very low","low","medium","likely","near-certain"][p.lk]}</span></div><p>${esc(p.ev)}</p><p class="blk">${esc(p.bl)}</p><p class="src">${p.s.map(i=>`<a href="${esc(S[i][1])}">${esc(S[i][0].split(",")[0])}</a>`).join(" · ")}</p></div>`).join("")+`<p class="note" style="grid-column:1/-1;margin:0">Likelihood over the next five years is this project's judgment from the evidence shown, not a source's estimate.</p>`;
 
 chips();run();
+
+/* pages */
+const VIEWS=[["overview","Overview","The ruling in brief and where to start"],["future-pathways","Future pathways","Scenarios, range of outcomes and the satellite map"],["findings","Findings","20 findings, sorted by urgency, with sources"],["then-and-now","Then and now","How key facts have changed"],["topics","Topics","Six topics in depth, from the ICJ vote to military finances"],["research","Research","Six research questions, each with a full write-up"],["method","Method","Tools, disagreements between sources, prompt notes"],["sources","Sources","Every source used, linked"]];
+$("mainnav").innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" data-v="${k}">${t}</a>`).join("");
+$("pcards").innerHTML=VIEWS.slice(1).map(([k,t,d])=>`<a class="pcard" href="#${k}"><b>${t}</b><span>${d}</span></a>`).join("");
+$("contra").innerHTML=[["Camp population","1.15M; 1,197,411 (May 2026); 1,202,034 (Nov 2026); about 1.3M","Registered vs. including unregistered new arrivals; different dates"],["Learning centres","3,724 (UNICEF, Oct 2025); 6,400+ (June 2025); 6,500+ (2024)","Closures and mergers after June 2025 cuts"],["New arrivals","146,989 (Mar 2026); 152,029 (May 2026); about 220,000 estimated","Biometrically identified vs. estimated total"],["2026 funding gap","37% (May); 71% for resilience lines","Overall plan vs. sub-sectors"]].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+document.querySelectorAll("main>section[data-view]").forEach(sec=>{const i=VIEWS.findIndex(v=>v[0]===sec.dataset.view),p=VIEWS[i-1],n=VIEWS[i+1];const d=document.createElement("nav");d.className="pager";d.setAttribute("aria-label","Previous and next page");d.innerHTML=(p?`<a href="#${p[0]}"><small>Previous</small>${p[1]}</a>`:"<span></span>")+(n?`<a href="#${n[0]}" style="text-align:right"><small>Next</small>${n[1]}</a>`:"");sec.querySelector(".wrap,.narrow").appendChild(d)});
+let curView=null;
+const route=()=>{let h=decodeURIComponent(location.hash.slice(1)),v=h,q=null;if(h.startsWith("research-")){v="research";q=h.slice(9)}if(h==="map"||h==="monte-carlo")v="future-pathways";if(!VIEWS.some(x=>x[0]===v))v="overview";
+ if(curView==="future-pathways"&&v!=="future-pathways")mapHide();
+ document.querySelectorAll("main>section[data-view]").forEach(sec=>sec.hidden=sec.dataset.view!==v);
+ document.querySelectorAll("#mainnav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(q){const id=Object.keys(QSLUG).find(k=>QSLUG[k]===q);if(id&&id!==cur){cur=id;rqR()}}
+ const vt=VIEWS.find(x=>x[0]===v);document.title=v==="overview"?"After the Verdict":`${vt[1]} · After the Verdict`;
+ if(v!==curView||!q)window.scrollTo(0,0);else $("wu").scrollIntoView({block:"start"});
+ curView=v;
+ if(v==="future-pathways")requestAnimationFrame(()=>{drawFP();if(!$("fpMC").hidden)drawFan();if(!$("fpMap").hidden){fpTab("map");if(location.hash==="#map")0}});
+ if(h==="map")fpTab("map");if(h==="monte-carlo")fpTab("mc")};
+addEventListener("hashchange",route);route();
 }
 </script>
 </body>
