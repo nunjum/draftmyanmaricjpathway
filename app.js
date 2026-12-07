@@ -407,19 +407,25 @@ const RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mPre="Status quo",mYear=2026,mData=model(PRE[mPre]),playing=false;
 const LY={flows:true,cols:true,labels:true};
 const flowsAt=y=>{const i=Math.min(9,y-2026);const a=mData[i],b=mData[i+1];return{ret:b.ret-a.ret,rs:b.rs-a.rs,sea:(b.sea-a.sea)+(b.dead-a.dead),dead:b.dead-a.dead}};
-const SAT={state:"loading",map:null,grp:null,fitted:false};const SATB=[[20.78,91.88],[21.48,92.56]];
-const satFit=()=>{const m=SAT.map;if(!m)return;m.invalidateSize();const el=$("sat");if(el.clientWidth>0&&el.clientHeight>0){m.fitBounds(SATB);SAT.fitted=true}};
+const SAT={state:"loading",map:null,grp:null,fitted:false};const SATC=[21.10,92.20],SATZ=11;
+const satFit=()=>{const m=SAT.map;if(!m)return;m.invalidateSize();const el=$("sat");if(el.clientWidth>0&&el.clientHeight>0){m.setView(SATC,SATZ,{animate:false});SAT.fitted=true}};
 const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",ESRIREF="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
 const satFail=why=>{SAT.state="fail";$("satMsg").hidden=false;if(why)$("satWhy").textContent=why};
-const satInit=()=>{try{const L=window.L;const m=L.map("sat",{zoomControl:true,scrollWheelZoom:false,attributionControl:true,minZoom:8,maxBounds:[[19.6,90.6],[23.0,93.6]],maxBoundsViscosity:1}).setView([21.13,92.22],10);SAT.map=m;satFit();
+const satInit=()=>{try{const L=window.L;const m=L.map("sat",{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView(SATC,SATZ);SAT.map=m;satFit();
   const t=L.tileLayer(ESRI,{maxZoom:18,attribution:"Imagery © Esri, Maxar, Earthstar Geographics, and the GIS user community"}).addTo(m);L.tileLayer(ESRIREF,{maxZoom:18,opacity:.9}).addTo(m);
-  let got=false;t.on("tileload",()=>{if(!got){got=true;SAT.state="ok";$("satMsg").hidden=true}});
+  let got=false;t.on("tileload",()=>{if(!got){got=true;SAT.state="ok";$("satMsg").hidden=true;if(!SAT.fitted)satFit()}});
   setTimeout(()=>{if(!got)satFail()},8000);
   SAT.map=m;SAT.grp=L.layerGroup().addTo(m);
   L.marker([22.37,91.40],{icon:L.divIcon({className:"",html:'<div class="pilelbl">Bhasan Char · ~35,000 · relocation halted</div>',iconSize:[260,16],iconAnchor:[0,8]})}).addTo(m);
   satUpdate()}catch(err){satFail("The map could not start in this browser. The figures beside it still update.")}};
-const loadSat=()=>{const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";let cssBad=false;css.onerror=()=>{cssBad=true;satFail()};document.head.appendChild(css);
- const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=()=>{if(!cssBad)satInit()};sc.onerror=()=>satFail();document.head.appendChild(sc)};
+const cssReady=()=>{const t=document.createElement("div");t.className="leaflet-pane";t.style.cssText="visibility:hidden";document.body.appendChild(t);const ok=getComputedStyle(t).position==="absolute";t.remove();return ok};
+const loadSat=()=>{if(!ON("sat"))return;
+ const go=()=>{if(window.L&&cssReady())satInit();else satFail()};
+ if(window.L&&cssReady()){satInit();return}
+ let need=0,done=0,bad=false;const fin=()=>{if(++done===need&&!bad)go()};
+ if(!cssReady()){need++;const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";css.onload=fin;css.onerror=()=>{bad=true;satFail()};document.head.appendChild(css)}
+ if(!window.L){need++;const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=fin;sc.onerror=()=>{bad=true;satFail()};document.head.appendChild(sc)}
+ if(!need)go()};
 function satUpdate(){if(!SAT.map||!SAT.grp||!window.L)return;const L=window.L,g=SAT.grp;g.clearLayers();const cur=mData[mYear-2026],fl=flowsAt(mYear),peak=Math.max(...mData.map(d=>d.bd));
  if(LY.cols)CAMPS.forEach(c=>{const pop=cur.bd*c[3]/CW,f=pop/(peak*c[3]/CW||1);L.circle([c[1],c[2]],{radius:CRAD(c)*111000,color:"#ffe14a",weight:1,opacity:.8,fillColor:"#ffe14a",fillOpacity:.08+.32*f}).bindTooltip(`${esc(c[0]||"Kutupalong–Balukhali area")}: ${fmtK(pop)} (modelled)`,{className:"rtip"}).addTo(g)});
  if(LY.labels){const uk=CAMPS.slice(0,9).reduce((t,c)=>t+c[3],0)/CW;[["Ukhiya camps (1–20)",cur.bd*uk,21.205,92.11],["Teknaf camps (21–27)",cur.bd*(1-uk),21.02,92.12]].forEach(([t,v,la,lo])=>L.marker([la,lo],{icon:L.divIcon({className:"",html:`<div class="pilelbl" style="color:#ffe14a;text-align:right">${esc(t)} ${fmtK(v)}</div>`,iconSize:[220,16],iconAnchor:[220,8]})}).addTo(g))}
@@ -441,6 +447,8 @@ $("mapYear").addEventListener("input",e=>{stopPlay();setYear(+e.target.value)});
 const LAYERS=[["flows","Routes and arrivals"],["cols","Camp areas"],["labels","Labels"]];
 const layerR=()=>{$("mapLayers").innerHTML=LAYERS.map(([k,t])=>`<button type="button" class="chip" data-ly="${k}" aria-pressed="${LY[k]}">${t}</button>`).join("")};
 $("mapLayers").addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;LY[b.dataset.ly]=!LY[b.dataset.ly];layerR();satUpdate()});
+$("mapReset").addEventListener("click",()=>satFit());
+addEventListener("resize",()=>{if(SAT.map&&!$("fpMap").hidden)SAT.map.invalidateSize()});
 function mapShow(){requestAnimationFrame(()=>{if(SAT.map){if(SAT.fitted)SAT.map.invalidateSize();else satFit()}mapStats()})}
 function mapHide(){stopPlay()}
 layerR();loadSat();
