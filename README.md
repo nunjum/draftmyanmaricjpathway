@@ -1,20 +1,20 @@
-# Rohingya Response Console
+# After the Verdict: The Rohingya, the Court and What Comes Next
 
-An interactive audit of the public record on the Rohingya, built for **S11: Review materials and do new research to update perspectives on using AI for a research project** (Ethical Tech CoLab, Fall 2026).
+An evidence page on the Rohingya after the International Court of Justice judgment of 19 November 2026 in *The Gambia v. Myanmar*, built for **S11: Review materials and do new research to update perspectives on using AI for a research project** (Ethical Tech CoLab, Fall 2026).
 
-It opens with a scenario tester for what could realistically happen to the Rohingya, then covers the International Court of Justice judgment of 19 November 2026 in *The Gambia v. Myanmar*, and what it means for about 1.2 million Rohingya refugees in Cox's Bazar and Bhasan Char, Bangladesh: biometric refugee data, food rations, climate risk, education, economics, and the business groups that fund Myanmar's military.
+It covers what the ruling means for about 1.2 million Rohingya refugees in Cox's Bazar and Bhasan Char, Bangladesh: possible futures, biometric refugee data, food rations, climate risk, education, economics, and the business groups that fund Myanmar's military.
 
-## What the site does
+## Sections
 
-| Section | What you can do |
+| Section | What it contains |
 |---|---|
-| `/futurepathways` | Test realistic futures to 2036: toggle ICJ compliance, Arakan Army safety guarantees, restored citizenship and Bangladeshi work rights, and set aid funding and resettlement places. Five presets; six pathway cards rate each outcome against evidence. A **/monte-carlo** tab runs each preset 200–3,000 times with uncertain inputs and shows the spread of outcomes. A **/3d-map** tab plays any preset year by year on a 3D terrain of Cox's Bazar and Teknaf |
-| `/run` | Pick a lens (judgment, biometric data, food, climate, education, economy, military money) and run the checks |
-| `/findings` | Filter 20 findings by urgency: *act first*, *act soon* or *needs review*. Each shows what the record says, what needs attention, and its sources |
-| `/re-check` | Four facts compared then and now |
-| `/modules` | Six modules: the ICJ vote, a biometric data route map, a ration chart with a household calculator, monsoon data, education funding, and a Sayari map of military-owned companies |
-| `/research` | Five candidate research questions; each one builds a copy-ready brief for a deep-research agent |
-| `/sources` | Every source used, linked |
+| Overview | The ruling in brief, and a topic filter (the ruling, biometric data, food, climate, education, economy and protection, military finances) |
+| Future pathways | **Explore a scenario:** set ICJ compliance, Arakan Army safety guarantees, restored citizenship, Bangladeshi work rights, aid funding and resettlement places, and see where people could be by 2036. **Range of outcomes:** each of five scenarios calculated 200–3,000 times with uncertain inputs. **Map:** the scenarios year by year on a satellite map (GitHub Pages). Six cards assess each pathway against evidence |
+| Findings | 20 findings sorted as *most urgent*, *urgent* or *contested or unconfirmed*, each with what the record says, what needs attention, and its sources |
+| Then and now | Four facts compared over time |
+| Topics | Six topics in depth: the ICJ vote, where refugee biometric data goes, a ration chart with a household calculator, monsoon data, education funding, and a Sayari map of military-owned companies |
+| Research | Six research questions, each with a full write-up (search notes, summary, evidence, findings, analysis, implications, gaps) and a copy-ready prompt for a longer AI research run |
+| Sources | Every source used, linked |
 
 ## Run it
 
@@ -39,9 +39,9 @@ Sayari records:
 
 > After the ICJ's 2026 finding that Myanmar committed genocide, what governance model would let the Rohingya biometric registry serve aid, repatriation and reparations without exposing survivors to the state the court found responsible?
 
-See `RESEARCH.md` for all five questions, the deep-research brief, and suggested updates to the Ethical Tech Lab research prompt.
+See `RESEARCH.md` for all six questions with their write-ups, the research prompt, and suggested updates to the Ethical Tech Lab research prompt.
 
-## /futurepathways model assumptions
+## Future pathways model assumptions
 
 The scenario tester is an illustrative model, not a forecast.
 
@@ -55,9 +55,9 @@ The scenario tester is an illustrative model, not a forecast.
 | Sea departures | 6,500 a year at 65% funding (the 2025 level), rising as funding falls, lower with work rights or a real return option; one in seven die or go missing |
 | Stateless | Everyone in Bangladesh, everyone who left by sea, and returnees without restored citizenship |
 
-### Monte Carlo tab
+### Range of outcomes tab
 
-Each run draws these inputs at random (seeded, so results repeat), then runs the same yearly model to 2036:
+Each model run draws these inputs at random (seeded, so results repeat), then runs the same yearly model to 2036:
 
 | Input | Range |
 |---|---|
@@ -68,27 +68,19 @@ Each run draws these inputs at random (seeded, so results repeat), then runs the
 | Return pace without citizenship | 2%–8% a year |
 | Chance a year's returns halt | 5%–30%, drawn each year |
 | Resettlement delivered | 50%–100% of places pledged |
-| Funding delivered | 80%–110% of the preset level |
+| Funding delivered | 80%–110% of the scenario's level |
 
-It reports the median, middle 50% and middle 80% of runs for each preset, a year-by-year fan chart, and the share of runs that cross three thresholds (under 1M stateless, 600,000+ returned, 10,000+ lost at sea).
+It reports the median, middle 50% and middle 80% of runs for each scenario, a year-by-year fan chart, and the share of runs that cross three thresholds (under 1M stateless, 600,000+ returned, 10,000+ lost at sea).
 
 ### Satellite map (GitHub Pages)
 
-The /3d-map tab opens on a **satellite view** when the site runs on GitHub Pages: real imagery of Cox's Bazar, the camps, the Naf River and northern Rakhine, using [Leaflet](https://leafletjs.com/) with Esri World Imagery tiles (no API key). The same scenario controls drive overlays on top of the imagery:
+The Map tab opens on a **satellite view** when the site runs on GitHub Pages: real imagery of Cox's Bazar, the camps, the Naf River and northern Rakhine, using [Leaflet](https://leafletjs.com/) with Esri World Imagery tiles (no API key). The same scenario controls drive overlays on top of the imagery:
 
 - camp areas as outlined circles that fade as camps empty, with modelled population on hover
 - route ribbons for returns, resettlement and boat departures, width set by that year's numbers, with an animated dashed line showing direction
 - piles of dots where people end up (one dot = 5,000 people), plus a marker for Bhasan Char
 
-Imagery © Esri, Maxar, Earthstar Geographics and the GIS user community; check Esri's terms of use before wider publication. Inside Claude's artifact viewer, outside tiles are blocked, so the page shows a note and falls back to the 3D sketch below. Use the **Satellite / 3D sketch** buttons to switch views.
-
-### 3D map tab (fallback sketch)
-
-A hand-drawn 3D terrain of the Cox's Bazar–Teknaf peninsula, the Naf River and northern Rakhine, rendered on a canvas with no external libraries. Pick a preset and press Play: the camps are drawn as dense fields of tarpaulin shelter roofs (one roof mark per about 1,500 people) on cleared hillsides, which empty out to faint outlines as people leave, and coloured ribbons trace returns across the Naf, resettlement via Cox's Bazar and boat departures into the Bay of Bengal. Ribbon width follows the number of people on each route that year, with small markers travelling along it to show direction. Dots collect where people end up (Rakhine, abroad, at sea), one dot per 5,000 people; coral dots are people lost at sea. Layers toggle routes and arrivals, camp shelters, landslide-prone slopes near camps, and labels. Drag or use the buttons to rotate, tilt and zoom; ⌂ returns to the camps view and ⤢ shows the whole region.
-
-It is schematic: coastline, terrain and camp outlines are simplified, camp footprints are sized to their share of the population, and the population is split between camps by approximate shares (Camps 15, 26 and 1E follow UNHCR's October 2026 counts). Bhasan Char is off the map to the north-west.
-
-Likelihood ratings on the pathway cards are this project's judgment from the cited evidence.
+Imagery © Esri, Maxar, Earthstar Geographics and the GIS user community; check Esri's terms of use before wider publication. Inside Claude's artifact viewer, outside map imagery is blocked, so the map area shows a note there; the figures beside it still update. Pick a scenario and press **Show change over time** to step through 2026–2036. Layers toggle routes and arrivals, camp areas and labels.
 
 ## Caveats
 
@@ -103,5 +95,5 @@ Likelihood ratings on the pathway cards are this project's judgment from the cit
 ```
 index.html    the site
 README.md     this file
-RESEARCH.md   research questions, brief, tooling notes
+RESEARCH.md   research questions, write-ups, prompt, tooling notes
 ```
