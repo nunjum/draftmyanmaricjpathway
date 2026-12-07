@@ -6,22 +6,22 @@ It covers what the ruling means for about 1.2 million Rohingya refugees in Cox's
 
 ## Pages
 
-The site is one `index.html` with a separate page for each section, switched from the top menu. Each page has its own link, for example `…/#findings` or `…/#research-sanctions`.
+Each section is its own page, linked from the top menu, with shared `style.css` and `app.js`. Research questions have their own links within the research page, for example `research.html#sanctions`.
 
-| Page | What it contains |
+| Page (file) | What it contains |
 |---|---|
-| Overview | The ruling in brief, four key figures, and links to every page |
-| Future pathways | **Explore a scenario:** set ICJ compliance, Arakan Army safety guarantees, restored citizenship, Bangladeshi work rights, aid funding and resettlement places, and see where people could be by 2036. **Range of outcomes:** each of five scenarios calculated 200–3,000 times with uncertain inputs. **Map:** the scenarios year by year on a satellite map (GitHub Pages). Six cards assess each pathway against evidence |
-| Findings | A topic filter (the ruling, biometric data, food, climate, education, economy and protection, military finances) and 20 findings sorted as *most urgent*, *urgent* or *contested or unconfirmed*, each with what the record says, what needs attention, and its sources |
-| Then and now | Four facts compared over time |
-| Topics | Six topics in depth: the ICJ vote, where refugee biometric data goes, a ration chart with a household calculator, monsoon data, education funding, and a Sayari map of military-owned companies |
-| Research | Six research questions, each with its own full-width write-up and link (`#research-biometrics`, `#research-rations`, `#research-sanctions`, `#research-climate`, `#research-reparations`, `#research-futures`): search notes, summary, evidence, findings, gaps, analysis and implications, plus a copy-ready prompt for a longer AI research run |
-| Method | Tools used, where sources disagree, suggested updates to the Ethical Tech Lab prompt, and a comparison of the research tools |
-| Sources | Every source used, linked |
+| Overview (`index.html`) | The ruling in brief, four key figures, and links to every page |
+| Future pathways (`future-pathways.html`) | **Explore a scenario:** set ICJ compliance, Arakan Army safety guarantees, restored citizenship, Bangladeshi work rights, aid funding and resettlement places, and see where people could be by 2036. **Range of outcomes:** each of five scenarios calculated 200–3,000 times with uncertain inputs. **Map:** the scenarios year by year on a satellite map (GitHub Pages). Six cards assess each pathway against evidence |
+| Findings (`findings.html`) | A topic filter (the ruling, biometric data, food, climate, education, economy and protection, military finances); each topic shows a short summary and four key statistics, then its findings. 20 findings in all, sorted as *most urgent*, *urgent* or *contested or unconfirmed*, each with what the record says, what needs attention, and its sources |
+| Then and now (`then-and-now.html`) | Four facts compared over time |
+| Topics (`topics.html`) | Six topics in depth: the ICJ vote, where refugee biometric data goes, a ration chart with a household calculator, monsoon data, education funding, and a Sayari map of military-owned companies |
+| Research (`research.html`) | Six research questions, each with its own full-width write-up and link (`#biometrics`, `#rations`, `#sanctions`, `#climate`, `#reparations`, `#futures`): search notes, summary, evidence, findings, gaps, analysis and implications, plus a copy-ready prompt for a longer AI research run |
+| Method (`method.html`) | Tools used, where sources disagree, suggested updates to the Ethical Tech Lab prompt, and a comparison of the research tools |
+| Sources (`sources.html`) | Every source used, linked |
 
 ## Run it
 
-No build step. It is one self-contained `index.html`.
+No build step. Upload all the files to the root of the repository; the pages share `style.css` and `app.js`.
 
 - **Locally:** open `index.html` in a browser.
 - **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root. The site will be at `https://<your-username>.github.io/<repo-name>/`.
@@ -96,7 +96,16 @@ Imagery © Esri, Maxar, Earthstar Geographics and the GIS user community; check 
 ## Files
 
 ```
-index.html    the site
-README.md     this file
-RESEARCH.md   research questions, write-ups, prompt, tooling notes
+index.html             Overview
+future-pathways.html   Future pathways (scenarios, range of outcomes, satellite map)
+findings.html          Findings
+then-and-now.html      Then and now
+topics.html            Topics
+research.html          Research write-ups
+method.html            Method
+sources.html           Sources
+style.css              shared styles
+app.js                 shared script
+README.md              this file
+RESEARCH.md            research questions, write-ups, prompt, tooling notes
 ```

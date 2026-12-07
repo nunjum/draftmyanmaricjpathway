@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Future pathways · After the Verdict</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="future-pathways">
+<header><div class="wrap">
+<a class="brand" href="index.html"><b>After the Verdict</b></a>
+<nav aria-label="Pages" id="mainnav"><a href="index.html">Overview</a><a href="future-pathways.html" aria-current="page">Future pathways</a><a href="findings.html">Findings</a><a href="then-and-now.html">Then and now</a><a href="topics.html">Topics</a><a href="research.html">Research</a><a href="method.html">Method</a><a href="sources.html">Sources</a></nav>
+</div></header>
+<main>
+<section class="band" id="futurepathways" data-view="future-pathways"><div class="wrap">
+<h2>What realistically happens to 1.2 million people?</h2>
+<p>Explore one scenario, see the range of possible outcomes across many model runs, or view the changes on a map. The six cards below assess each pathway against current evidence.</p>
+<div class="fptabs" role="tablist" aria-label="Future pathways views"><button class="fptab" role="tab" id="t_build" aria-selected="true" aria-controls="fpBuild">Explore a scenario</button><button class="fptab" role="tab" id="t_mc" aria-selected="false" aria-controls="fpMC">Range of outcomes</button><button class="fptab" role="tab" id="t_map" aria-selected="false" aria-controls="fpMap">Map</button></div>
+<div id="fpBuild" role="tabpanel" aria-labelledby="t_build">
+<div class="fp">
+<div class="ctrl">
+<div><span class="path"><b>Scenarios</b></span><div class="presets" id="presets" style="margin-top:6px"></div></div>
+<label class="sw"><span>Myanmar complies with the ICJ</span><small>Junta lets people return and restores property</small><input type="checkbox" id="c_icj"></label>
+<label class="sw"><span>Arakan Army guarantees safety</span><small>It holds 14 of Rakhine's 17 townships</small><input type="checkbox" id="c_aa"></label>
+<label class="sw"><span>Citizenship restored</span><small>1982 law replaced; no longer stateless on return</small><input type="checkbox" id="c_cit"></label>
+<label class="sw"><span>Bangladesh allows work and school</span><small>Self-reliance in the host country</small><input type="checkbox" id="c_work"></label>
+<label class="rng" for="c_fund"><span>Aid funding, share of 2026 appeal <b id="o_fund"></b></span><input type="range" id="c_fund" min="20" max="120" step="5"></label>
+<label class="rng" for="c_res"><span>Resettlement places a year <b id="o_res"></b></span><input type="range" id="c_res" min="0" max="30000" step="1000"><small>233,300 Rohingya need resettlement in 2026; the global goal is 120,000 places for all nationalities</small></label>
+</div>
+<div>
+<div class="outs" id="outs"></div>
+<div class="fig" id="fpfig" style="min-height:360px" role="img" aria-label="Stacked area of where the Rohingya population is each year to 2036"></div>
+<div class="legend" id="fpleg"></div>
+<p class="note" style="margin-top:8px">An illustrative model, not a forecast. It starts from 1,202,034 registered refugees, adds about 32,500 births a year, and calibrates sea departures so the status quo matches 2025 (about 6,500 attempts, one in seven lost). All assumptions are listed in the README.</p>
+</div>
+</div>
+</div>
+<div id="fpMC" role="tabpanel" aria-labelledby="t_mc" hidden>
+<div class="mcbar">
+<label for="mcMetric">Outcome in 2036<select id="mcMetric"><option value="stateless">Still stateless</option><option value="bd">Still in Bangladesh</option><option value="ret">Returned to Rakhine</option><option value="dead">Dead or missing at sea</option></select></label>
+<label for="mcRuns">Model runs per scenario<select id="mcRuns"><option>200</option><option selected>1000</option><option>3000</option></select></label>
+<button class="btn" type="button" id="mcGo">Calculate outcomes</button>
+<span class="note" id="mcInfo" aria-live="polite"></span>
+</div>
+<div class="mcgrid">
+<div>
+<h3 id="mcTitle">Range of outcomes by scenario</h3>
+<div class="dist" id="mcDist"></div>
+<div class="axis" id="mcAxis"></div>
+<div class="legend" style="margin-top:10px"><span><i style="background:var(--hl);border-radius:2px;width:4px"></i>Median</span><span><i style="background:transparent;border:1.5px solid var(--ink);border-radius:3px"></i>Middle half of runs</span><span><i style="background:var(--line);border-radius:4px"></i>80% of runs</span><span><i style="width:6px;height:6px;background:var(--blue)"></i>Individual runs</span></div>
+</div>
+<div>
+<h3 id="mcFanT">Year by year</h3>
+<div class="fig" id="mcFan" style="min-height:300px" role="img" aria-label="Fan chart of the selected preset over time"></div>
+<div class="probs" id="mcProbs"></div>
+</div>
+</div>
+<details style="margin-top:18px"><summary class="path" style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b>What varies between model runs</b></summary>
+<div class="scroll"><table><thead><tr><th>Input</th><th>Range sampled</th><th>Why</th></tr></thead><tbody id="mcTable"></tbody></table></div></details>
+</div>
+<div id="fpMap" role="tabpanel" aria-labelledby="t_map" hidden>
+<div class="mapwrap">
+<div class="mapbox" id="mapbox"><div id="sat" class="sat" role="region" aria-label="Satellite map of Cox's Bazar, the Rohingya camps and northern Rakhine with scenario overlays"></div>
+<div class="satmsg" id="satMsg" hidden><div><h3>The satellite map loads on the published site</h3><p id="satWhy">This preview blocks outside map imagery. Open the GitHub Pages version, or open index.html in a browser, to see the map. The figures beside it still update with each scenario and year.</p></div></div></div>
+<div class="mapside">
+<label class="f" for="mapPre">Scenario<select id="mapPre"></select></label>
+<div><span class="path"><b>Year</b></span><div class="yr" id="mapYr">2026</div></div>
+<div class="playrow"><button class="btn" type="button" id="mapPlay" style="min-height:44px;padding:0 16px">Show change over time</button><input type="range" id="mapYear" min="2026" max="2036" value="2026" aria-label="Year"></div>
+<div id="mapStats"></div>
+<div><span class="path"><b>Layers</b></span><div class="layers" id="mapLayers" style="margin-top:6px"></div></div>
+<p class="note" style="margin:0">Yellow circles mark camp areas, shaded by how full they are in the model; hover for the modelled population. Camp positions and sizes are approximate, and the population is split between camps by rough shares (Camps 15, 26 and 1E follow UNHCR's October 2026 counts). Bhasan Char is marked to the north-west. Imagery © Esri, Maxar, Earthstar Geographics.</p>
+</div>
+</div>
+</div>
+<div class="paths" id="paths"></div>
+<nav class="pager" aria-label="Previous and next page"><a href="index.html"><small>Previous</small>Overview</a><a href="findings.html" style="text-align:right"><small>Next</small>Findings</a></nav></div></section>
+</main>
+<footer><div class="wrap"><span>S11 · Ethical Tech CoLab</span><span>Public sources only</span><span>Compiled 30 Nov 2026</span></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
